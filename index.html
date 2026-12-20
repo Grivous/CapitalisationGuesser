@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Grand Cap</title>
+<meta name="claude:search" content="Jeu en français où l'on estime seul la capitalisation boursière de cinq entreprises connues à partir du nom et du logo. Chaque réponse rapporte jusqu'à 1 000 points selon sa proximité, et un chrono fait baisser le multiplicateur toutes les sept secondes en révélant un indice. Plateau de jeu télévisé rétro turquoise et rose. Company market cap guessing game, guesser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--teal:#0c7c80;--teal2:#0a6a70;--deep:#073f47;--pink:#e8427c;--sun:#ffc93c;--ink:#10262b;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:400 16px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,.big,button{font-family:"Lilita One",Outfit,sans-serif;font-weight:400}
+button,input{font-size:16px;color:inherit}
+button{min-height:48px;padding:10px 22px;border:0;border-radius:14px;background:var(--pink);color:#fff;font-size:19px;cursor:pointer;box-shadow:0 5px 0 #a3224f}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #a3224f}
+button.alt{background:#fff;color:var(--ink);box-shadow:0 5px 0 #b98a0c}
+button.alt:active{box-shadow:0 2px 0 #b98a0c}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+header{background:var(--deep);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:32px;line-height:1.05}
+
+.stage{position:relative;flex:1;background:linear-gradient(#0000 70%,#073f4788),repeating-linear-gradient(90deg,var(--teal) 0 34px,var(--teal2) 34px 52px,#0f8b8d 52px 60px);padding:26px 16px 0;overflow:clip}
+.stage::before{content:"";position:absolute;inset:0 0 auto;height:16px;background:radial-gradient(circle at 50% 0,var(--pink) 0 17px,#0000 18px) 0 0/40px 18px repeat-x}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:28px;background:#c22f63;border-top:8px solid #ff7ba6}
+.set{position:relative;z-index:1;max-width:1120px;margin:0 auto 44px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px}
+.screen{background:var(--paper);border:10px solid var(--sun);border-radius:28px;box-shadow:0 8px 0 #c08d0d;padding:22px;min-height:320px;display:flex;flex-direction:column;justify-content:center}
+#logo{width:99px;height:99px;margin:0 0 6px -5px;background:url(logos.png) 0 0/1584px auto}
+.screen h2{margin:0;font-size:clamp(32px,4vw,46px);line-height:1.05;overflow-wrap:break-word}
+.screen p{margin:6px 0 0;font-size:17px}
+#cap{font-size:clamp(32px,4vw,46px);line-height:1.1;color:#b8255a;margin-top:10px}
+#won{font-weight:700;min-height:1.5em}
+.set.end{grid-template-columns:minmax(0,760px);justify-content:center}
+.set.end #hints{display:none}
+
+.desk{background:var(--sun);padding:18px 16px 24px}
+.desk>div{max-width:900px;margin:auto}
+#say{margin:0 0 6px;font-size:19px;font-weight:600;text-align:center;min-height:56px;display:grid;place-items:center}
+.num{display:flex;justify-content:center;align-items:center;gap:10px}
+.num button{width:48px;padding:0;font-size:26px}
+.num label{display:flex;align-items:baseline;gap:8px;background:#fff;border-radius:14px;padding:4px 16px;font:400 26px "Lilita One",sans-serif}
+#amount{width:6.2ch;border:0;background:none;font:inherit;font-size:36px;text-align:right;outline:0}
+.num label:focus-within{outline:3px solid var(--ink)}
+.scale{position:relative;height:134px;margin:4px 0 8px}
+.scale i,.scale b,.scale em{position:absolute;font-style:normal}
+.in{position:absolute;inset:30px 16px 0}
+.flag{top:-4px;height:50px;pointer-events:none;z-index:1}
+.flag u{position:absolute;top:0;width:32px;height:32px;background:#fff url(logos.png);border:2px solid var(--ink);box-sizing:content-box}
+.flag::before{content:"";position:absolute;top:0;left:-1px;height:100%;width:2px;background:var(--ink)}
+#f-under u{right:-1px;border-radius:9px 0 0 9px}#f-over u{left:-1px;border-radius:0 9px 9px 0}
+.bar{left:-16px;right:-16px;top:44px;height:14px;border-radius:9px;background:var(--ink)}
+.in b{top:74px;transform:translateX(-50%);font:600 14px Outfit,sans-serif;white-space:nowrap}
+.in b::before{content:"";position:absolute;left:50%;bottom:100%;height:16px;border-left:2px solid var(--ink)}
+.in b:first-child{transform:translateX(-20%)}.in b:first-child::before{left:20%}
+.in b:last-child{transform:translateX(-80%)}.in b:last-child::before{left:80%}
+.band{top:31px;height:40px;background:#fff;border-radius:6px}
+.mark{top:-6px;height:80px;width:6px;margin-left:-3px;border-radius:4px;background:var(--pink)}
+.pin{top:-30px;z-index:2;transform:translateX(-50%);background:var(--pink);color:#fff;border-radius:9px;padding:2px 9px;font-weight:700;font-size:15px;white-space:nowrap}
+#rng{position:absolute;left:0;right:0;top:59px;width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:grab}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:42px;border-radius:10px;background:#fff;border:4px solid var(--ink)}
+#rng::-moz-range-thumb{width:24px;height:34px;border-radius:10px;background:#fff;border:4px solid var(--ink)}
+#rng:disabled{cursor:default;opacity:1}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;min-height:53px}
+footer{background:var(--deep);color:#e4f3f3;padding:16px;font-size:14px}
+footer p{max-width:900px;margin:0 auto 6px}
+footer a{color:var(--sun)}
+
+#end{list-style:none;margin:8px 0 0;padding:0;width:100%;text-align:left}
+#end li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 5.6em;gap:8px;padding:6px 0;border-top:1px solid #10262b33;font-size:15px}
+#end li:first-child{font-weight:700;border:0}
+
+header p{margin:0;font-weight:600}
+header{justify-content:flex-start!important}header p:first-of-type{margin-left:auto}
+#hints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#hints div{border-radius:20px;padding:16px 20px;background:#073f47b3;color:#fff;display:flex;flex-direction:column;gap:6px}
+#hints strong{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;font:400 22px/1.1 "Lilita One",sans-serif}
+#hints em{font:600 15px Outfit,sans-serif;white-space:nowrap}
+#hints span{font-size:16px;line-height:1.3}
+#hints .next{box-shadow:inset 0 0 0 3px var(--sun)}
+#hints .used{position:relative;z-index:1;background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #c08d0d;animation:flash 1.4s ease-out}
+#hints .used span{font-size:clamp(19px,2.1vw,25px);line-height:1.2;font-weight:700;margin-block:auto}
+#hints .late{animation:none}
+@keyframes flash{
+ 0%{transform:scale(.92);background:#fff;box-shadow:0 0 0 0 #fff}
+ 18%{transform:scale(1.06);background:#fff;box-shadow:0 0 0 8px var(--pink),0 0 44px 14px #fff}
+ 45%{transform:scale(1);background:#fff3c4;box-shadow:0 0 0 6px var(--pink),0 0 30px 8px #ffffffb0}
+ 100%{background:var(--sun);box-shadow:0 6px 0 #c08d0d}
+}
+button:disabled{opacity:.5;cursor:default}
+#clock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:8px}
+#clock div{position:relative;overflow:hidden;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;font:400 20px "Lilita One",sans-serif}
+#clock i{position:absolute;inset:0 auto 0 0;width:0;background:#e0a100}
+#clock span{position:relative}
+#clock .now{outline:4px solid var(--pink)}
+#ready p{font-size:18px;margin-top:8px}
+
+
+@media(max-width:700px){
+ header{padding:6px 16px;gap:4px 12px}h1{font-size:24px}header p{font-size:14px}
+ .stage{padding-top:22px}.stage::after{height:22px}
+ .set{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:34px}
+ .screen{min-height:130px;padding:8px 12px;border-width:7px;border-radius:22px}
+ #card{display:grid;grid-template-columns:70px minmax(0,1fr);column-gap:12px;align-items:center}
+ #card[hidden]{display:none}
+ #logo{zoom:.7;grid-row:1/5;margin:0}
+ .screen h2{font-size:26px}.screen p{font-size:15px;margin:0}#cap{font-size:26px;margin:0}#does:empty,#won:empty{display:none}
+ #hints{gap:8px}
+ #hints div{padding:8px 12px;border-radius:14px;min-height:84px;gap:3px}#hints strong{font-size:17px}#hints em{font-size:13px}
+ #hints span{font-size:13px}#hints .used span{font-size:16px}
+ .desk{padding-block:8px 14px}#say{font-size:16px;min-height:46px;margin:0 0 4px}#clock div{height:32px}
+ .scale{height:124px;margin:2px 0 0}
+ .in b:nth-of-type(3n+2),.in b:nth-of-type(3n){display:none}
+ #end li{font-size:13px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 5em}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Le Grand Cap</h1>
+  <p>Score : <span id="total">0</span></p>
+  <p id="rec"></p>
+</header>
+
+<main class="stage">
+  <div class="set" id="set">
+    <section class="screen">
+      <div id="ready"><h2>Prêt ?</h2><p>Répondez en moins de 7 secondes pour multiplier vos points par 5. Toutes les 7 secondes, le multiplicateur baisse et un indice se révèle.</p></div>
+      <div id="card">
+        <div id="logo"></div>
+        <h2 id="name"></h2>
+        <p id="does"></p>
+        <div class="big" id="cap"></div>
+        <p id="won"></p>
+      </div>
+      <div id="over" hidden style="width:100%"><h2 id="verdict"></h2><p id="sum"></p><ul id="end"></ul></div>
+    </section>
+
+    <section id="hints" aria-label="Indices"></section>
+  </div>
+</main>
+
+<section class="desk" aria-label="Pupitre">
+  <div>
+    <p id="say" aria-live="polite"></p>
+    <div id="clock" aria-hidden="true"></div>
+    <div id="dial">
+      <div class="num">
+        <button class="alt" id="dec" aria-label="Diminuer un peu">−</button>
+        <label><input id="amount" inputmode="decimal" autocomplete="off" aria-label="Estimation en milliards de dollars"> Md$</label>
+        <button class="alt" id="inc" aria-label="Augmenter un peu">+</button>
+      </div>
+      <div class="scale">
+        <div class="in"><i class="bar"></i><span id="ticks"></span><i class="band" id="band" hidden></i><i class="mark" id="mark" hidden></i><i class="flag" id="f-under" hidden><u></u></i><i class="flag" id="f-over" hidden><u></u></i><em class="pin" id="pin" hidden></em></div>
+        <input type="range" id="rng" min="0" max="1000" aria-label="Estimation, échelle logarithmique">
+      </div>
+    </div>
+    <div class="acts">
+      <button id="go">Lancer le chrono</button>
+      <button id="ok">Valider mon estimation</button>
+      <button id="next">Entreprise suivante</button>
+      <button id="again">Rejouer</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Règle.</strong> Cinq entreprises tirées parmi <span id="count"></span>. Une réponse exacte vaut 200 points, multipliés par 5 sous 7 secondes, puis par 4, 3, 2 et enfin 1 après 28 secondes : 1 000 points au mieux. Le gain suit le rapport entre votre estimation et la vraie valeur : 50 Md$ ou 200 Md$ pour une réponse à 100 Md$, c'est 50 % des points.</p>
+  <p>Capitalisation = cours de l'action × nombre d'actions. Valeurs en dollars relevées le <span id="date"></span> sur <a href="https://companiesmarketcap.com/">companiesmarketcap.com</a>, figées à cette date. Les logos appartiennent à leurs propriétaires.</p>
+</footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const ROUNDS = 5, BASE = 200, STEP = 7, TOP = 5, LO = 7, HI = 13;
+// Un indice se révèle à chaque changement de tranche, du plus vague au plus précis.
+const HINTS = {
+  does: {title: 'Activité', about: 'Son domaine et ses marques'},
+  rank: {title: 'Rang mondial', about: 'Sa place parmi les entreprises cotées'},
+  peers: {title: 'Comparaison', about: 'Entre quelles entreprises connues elle se situe'},
+  range: {title: 'Fourchette', about: 'Ce que valent ces deux entreprises'}
+};
+const byId = Object.fromEntries(COMPANIES.map(c => [c.id, c]));
+const sorted = [...COMPANIES].sort((a, b) => a.cap - b.cap);
+const toPos = v => (Math.log10(v) - LO) / (HI - LO);
+const sig = v => Number(v.toPrecision(3));
+const fromPos = p => sig(10 ** (LO + p * (HI - LO)));
+const clamp = v => Math.min(1e13, Math.max(1e7, v));
+const fr = n => n.toLocaleString('fr-FR', {maximumSignificantDigits: 3});
+const pts = n => n.toLocaleString('fr-FR');
+const fmt = v => v < 1e9 ? fr(v / 1e6) + ' M$' : fr(v / 1e9) + ' Md$';
+let S;
+
+// Sans répétition d'une partie à l'autre tant que la pioche n'est pas vide.
+function draw(n) {
+  let seen = [];
+  try { seen = JSON.parse(localStorage.getItem('grandcap-vu')) || []; } catch {}
+  let pool = COMPANIES.filter(c => !seen.includes(c.id));
+  if (pool.length < n) { pool = [...COMPANIES]; seen = []; }
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const ids = pool.slice(0, n).map(c => c.id);
+  try { localStorage.setItem('grandcap-vu', JSON.stringify([...seen, ...ids])); } catch {}
+  return ids;
+}
+function best(v) {
+  try {
+    if (v !== undefined) localStorage.setItem('grandcap-record-5', v);
+    return Number(localStorage.getItem('grandcap-record-5')) || 0;
+  } catch { return 0; }
+}
+
+const co = () => byId[S.ids[S.round]];
+const elapsed = () => S.phase === 'guess' ? Math.max(0, (Date.now() - S.t0) / 1000) : S.time;
+const multAt = t => Math.max(1, TOP - Math.floor(t / STEP));
+// 1 si exact, 0,5 si deux fois trop haut ou deux fois trop bas.
+const ratio = (a, b) => Math.min(a, b) / Math.max(a, b);
+
+function newGame() {
+  S = {v: 6, ids: draw(ROUNDS), round: 0, total: 0, log: [], record: false, guess: 0, time: 0, hints: {}, phase: 'ready'};
+  render();
+}
+function startRound() {
+  S.guess = 0; S.hints = makeHints(co()); S.time = 0; S.t0 = Date.now(); S.phase = 'guess';
+  render();
+  // Au clavier, on peut taper tout de suite ; sur mobile, on évite d'ouvrir le clavier.
+  if (matchMedia('(hover:hover)').matches) { $('amount').focus(); $('amount').select(); }
+}
+
+function makeHints(c) {
+  // Deux entreprises voisines au classement : la comparaison les nomme, la fourchette donne leurs valeurs.
+  // Jamais une entreprise de la partie en cours, qui dévoilerait une autre réponse.
+  const free = sorted.filter(x => !S.ids.includes(x.id)), gap = () => Math.round(sorted.length * (0.05 + Math.random() * 0.04));
+  const i = free.filter(x => x.cap < c.cap).length, last = free.length - 1;
+  const under = i > 0 ? free[Math.max(0, i - gap())] : null, over = i <= last ? free[Math.min(last, i + gap() - 1)] : null;
+  return {
+    does: {text: c.does},
+    rank: {text: `${pts(c.rank)}${c.rank === 1 ? 're' : 'e'} capitalisation mondiale`},
+    peers: {text: 'Vaut ' + [under && `plus que ${under.name}`, over && `moins que ${over.name}`].filter(Boolean).join(', ')},
+    range: {
+      text: !under ? `Moins de ${fmt(over.cap)}` : !over ? `Plus de ${fmt(under.cap)}` : `Entre ${fmt(under.cap)} et ${fmt(over.cap)}`,
+      under: under?.id, over: over?.id
+    }
+  };
+}
+
+// Place le logo d'une entreprise (planche de 16 colonnes) dans un élément, à la taille voulue.
+function putLogo(el, c, size) {
+  const at = COMPANIES.indexOf(c);
+  el.style.backgroundSize = `${16 * size}px auto`;
+  el.style.backgroundPosition = `${-size * (at % 16)}px ${-size * Math.floor(at / 16)}px`;
+}
+
+function answer() {
+  if (S.phase !== 'guess') return;
+  const time = elapsed();
+  readAmount();
+  if (!S.guess) return;
+  const cap = sig(co().cap), mult = multAt(time), r = ratio(S.guess, cap);
+  S.time = time;
+  S.last = {id: co().id, guess: S.guess, mult, r, won: Math.round(BASE * mult * r)};
+  S.total += S.last.won;
+  S.log.push(S.last);
+  S.phase = 'reveal';
+  render();
+  $('next').focus({preventScroll: true});
+}
+
+function next() {
+  if (S.round + 1 < ROUNDS) { S.round++; startRound(); return; }
+  S.phase = 'end';
+  if (S.total > best()) { S.record = true; best(S.total); }
+  render();
+}
+
+function setGuess(v) { S.guess = clamp(sig(v)); showGuess(); }
+function typed() { return parseFloat($('amount').value.replace(/\s/g, '').replace(',', '.')) || 0; }
+function showGuess() {
+  $('rng').value = S.guess ? Math.round(toPos(S.guess) * 1000) : 0;
+  $('rng').setAttribute('aria-valuetext', fmt(S.guess));
+  $('amount').value = String(sig(S.guess / 1e9)).replace('.', ',');
+  $('ok').disabled = !S.guess;
+}
+function readAmount() {
+  const v = typed();
+  if (v > 0) { if (sig(v * 1e9) !== S.guess) setGuess(v * 1e9); } else showGuess();
+}
+
+function sentence() {
+  if (S.phase === 'ready') return 'Le chrono démarre dès que vous cliquez.';
+  if (S.phase === 'end') return `Partie terminée. Votre record : ${pts(best() || S.total)} points.`;
+  if (S.phase === 'guess') return `Entreprise ${S.round + 1} sur ${ROUNDS}. Combien vaut ${co().name} en Bourse ?`;
+  const {guess, r, mult} = S.last, cap = sig(co().cap), x = 1 / r, way = guess > cap ? 'haut' : 'bas';
+  const when = `${S.time.toLocaleString('fr-FR', {maximumFractionDigits: 1})} s, ×${mult}. `;
+  if (r === 1) return `${when}Pile dans le mille : ${pts(BASE * mult)} points !`;
+  const far = x < 1.095 ? `Un peu trop ${way}` : `${x.toLocaleString('fr-FR', {maximumFractionDigits: x < 10 ? 1 : 0})} fois trop ${way}`;
+  return `${when}${far} : ${(r * 100).toLocaleString('fr-FR', {maximumFractionDigits: 1})} % de ${pts(BASE * mult)} = ${pts(S.last.won)} points.`;
+}
+
+// Chrono et indices : appelé en continu, ne touche jamais au montant en cours de saisie.
+function tick() {
+  const t = elapsed(), timed = S.phase === 'ready' ? 0 : Math.floor(t / STEP), mult = multAt(t);
+  // Une fois la réponse validée, tous les indices sont visibles.
+  const open = S.phase === 'reveal' ? TOP : timed;
+  [...$('clock').children].forEach((el, i) => {
+    const full = i === TOP - 1 ? (t >= i * STEP ? 1 : 0) : Math.min(1, Math.max(0, t / STEP - i));
+    el.firstChild.style.width = full * 100 + '%';
+    el.classList.toggle('now', S.phase !== 'ready' && TOP - i === mult);
+  });
+  Object.entries(HINTS).forEach(([k, h], i) => {
+    const el = $('h-' + k), got = i < open && S.hints[k], text = got ? got.text : h.about;
+    el.classList.toggle('late', !!got && i >= timed);
+    el.classList.toggle('used', !!got);
+    el.classList.toggle('next', S.phase === 'guess' && i === open);
+    const wait = (i + 1) * STEP, left = got ? '' : S.phase === 'guess' ? `dans ${Math.ceil(wait - t)} s` : `à ${wait} s`;
+    const em = el.querySelector('em');
+    if (em.textContent !== left) em.textContent = left;
+    if (el.lastElementChild.textContent !== text) el.lastElementChild.textContent = text;
+  });
+  const rg = open >= 4 && S.hints.range;
+  $('band').hidden = !rg;
+  if (rg) {
+    const a = rg.under ? toPos(byId[rg.under].cap) : 0, b = rg.over ? toPos(byId[rg.over].cap) : 1;
+    $('band').style.left = a * 100 + '%'; $('band').style.width = (b - a) * 100 + '%';
+    $('f-under').style.left = a * 100 + '%'; $('f-over').style.left = b * 100 + '%';
+  }
+  for (const k of ['under', 'over']) {
+    const c = rg && byId[rg[k]], f = $('f-' + k);
+    f.hidden = !c;
+    if (c && f.title !== c.name) { f.title = c.name; putLogo(f.firstChild, c, 32); }
+  }
+}
+
+function render() {
+  const c = co(), ph = S.phase, end = ph === 'end', shown = ph === 'reveal', play = ph === 'guess';
+  const ready = ph === 'ready';
+  $('ready').hidden = !ready; $('go').hidden = !ready;
+  $('card').hidden = end || ready; $('over').hidden = !end; $('dial').hidden = end || ready; $('clock').hidden = end;
+  putLogo($('logo'), c, 99);
+  $('name').textContent = c.name; $('does').textContent = shown ? c.does : '';
+  $('cap').textContent = shown ? fmt(c.cap) : '? Md$';
+  $('say').textContent = sentence();
+  $('rec').textContent = best() ? `Record : ${pts(best())}` : '';
+
+  $('total').textContent = pts(S.total);
+  $('set').classList.toggle('end', end);
+  $('won').textContent = shown ? `+${pts(S.last.won)} points` : '';
+
+  tick();
+  $('hints').style.visibility = end ? 'hidden' : '';
+
+  for (const id of ['rng', 'amount', 'dec', 'inc']) $(id).disabled = !play;
+  showGuess();
+  $('pin').hidden = $('mark').hidden = !shown;
+  if (shown) {
+    $('pin').textContent = fmt(c.cap);
+    $('pin').style.left = Math.min(93, Math.max(7, toPos(c.cap) * 100)) + '%';
+    $('mark').style.left = toPos(c.cap) * 100 + '%';
+  }
+  $('ok').hidden = !play; $('next').hidden = !shown; $('again').hidden = !end;
+  $('next').textContent = S.round + 1 < ROUNDS ? 'Entreprise suivante' : 'Voir le résultat';
+
+  if (end) {
+    $('verdict').textContent = S.record ? 'Nouveau record !' : `${pts(S.total)} points`;
+    $('sum').textContent = `${pts(S.total)} points sur ${pts(ROUNDS * BASE * TOP)}`;
+    const rows = [['Entreprise', 'Estimation', 'Réalité', 'Points'], ...S.log.map(x => [byId[x.id].name, fmt(x.guess), fmt(byId[x.id].cap), `${pts(x.won)} (×${x.mult})`])];
+    $('end').replaceChildren(...rows.map(r => {
+      const li = document.createElement('li');
+      li.append(...r.map(t => Object.assign(document.createElement('span'), {textContent: t})));
+      return li;
+    }));
+  }
+}
+
+$('ticks').innerHTML = [1e7, 1e8, 1e9, 1e10, 1e11, 1e12, 1e13].map(v => `<b style="left:${toPos(v) * 100}%">${fmt(v)}</b>`).join('');
+$('hints').innerHTML = Object.entries(HINTS).map(([k, h], i) => `<div id="h-${k}"><strong>${h.title} <em></em></strong><span></span></div>`).join('');
+$('clock').innerHTML = Array.from({length: TOP}, (_, i) => `<div><i></i><span>×${TOP - i}</span></div>`).join('');
+$('count').textContent = COMPANIES.length;
+$('date').textContent = new Date(CAP_DATE + 'T12:00').toLocaleDateString('fr-FR', {dateStyle: 'long'});
+$('rng').oninput = e => setGuess(fromPos(e.target.value / 1000));
+$('amount').onchange = readAmount;
+$('amount').oninput = () => { $('ok').disabled = !(typed() > 0); };
+$('amount').onkeydown = e => { if (e.key === 'Enter' && !e.repeat) { e.preventDefault(); answer(); }; };
+$('dec').onclick = () => setGuess(S.guess / 1.05);
+$('inc').onclick = () => setGuess(S.guess * 1.05);
+$('ok').onclick = answer;
+$('next').onclick = next;
+$('again').onclick = newGame;
+$('go').onclick = startRound;
+// Entrée maintenue ne doit pas enchaîner les entreprises.
+addEventListener('keydown', e => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); }, true);
+setInterval(() => { if (S?.phase === 'guess') tick(); }, 100);
+
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S);
+const boot = d => {
+  if (d?.v === 6 && d.ids?.length === ROUNDS && d.ids.every(i => byId[i])) { S = d; render(); } else newGame();
+};
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script>
+</body>
+</html>
