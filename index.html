@@ -35,6 +35,20 @@ h1{margin:0;font-size:32px;line-height:1.05}
 #won{font-weight:700;min-height:1.5em}
 .set.end{grid-template-columns:minmax(0,760px);justify-content:center}
 .set.end #hints{display:none}
+.set.end.ranked{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.set.end .screen{justify-content:flex-start}
+#board h2{font-size:32px}
+#join label{display:block;margin:8px 0 4px;font-size:15px}
+#join div{display:flex;gap:8px}
+#nick{flex:1;min-height:48px;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:600 17px Outfit,sans-serif}
+#bmsg{font-weight:600}#bmsg:empty{display:none}
+#tabs{display:flex;gap:6px;margin-top:12px}
+#tabs button{flex:1;min-height:44px;padding:6px;font:600 15px Outfit,sans-serif;background:#e6eeee;color:var(--ink);box-shadow:none}
+#tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+#top{list-style:none;margin:8px 0 0;padding:0}
+#top li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:8px;padding:6px 10px;border-radius:8px;overflow-wrap:anywhere}
+#top li.me{background:var(--sun);font-weight:700}
+#top li.far{margin-top:10px}
 
 .desk{background:var(--sun);padding:18px 16px 24px}
 .desk>div{max-width:900px;margin:auto}
@@ -99,6 +113,7 @@ button:disabled{opacity:.5;cursor:default}
 
 
 @media(max-width:700px){
+ .set.end.ranked{grid-template-columns:minmax(0,1fr)}
  header{padding:6px 16px;gap:4px 12px}h1{font-size:24px}header p{font-size:14px}
  .stage{padding-top:22px}.stage::after{height:22px}
  .set{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:34px}
@@ -139,6 +154,16 @@ button:disabled{opacity:.5;cursor:default}
       <div id="over" hidden style="width:100%"><h2 id="verdict"></h2><p id="sum"></p><ul id="end"></ul></div>
     </section>
 
+    <section class="screen" id="board" hidden>
+      <h2>Classement</h2>
+      <form id="join">
+        <label for="nick">Votre pseudo, visible par tous</label>
+        <div><input id="nick" maxlength="16" autocomplete="nickname" required><button id="send">Enregistrer</button></div>
+      </form>
+      <p id="bmsg" role="status"></p>
+      <div id="tabs"><button id="t-today" aria-pressed="true">Aujourd'hui</button><button id="t-all" aria-pressed="false">Depuis toujours</button></div>
+      <ol id="top"></ol>
+    </section>
     <section id="hints" aria-label="Indices"></section>
   </div>
 </main>
@@ -223,7 +248,7 @@ const multAt = t => Math.max(1, TOP - Math.floor(t / STEP));
 const ratio = (a, b) => Math.min(a, b) / Math.max(a, b);
 
 function newGame() {
-  S = {v: 6, ids: draw(ROUNDS), round: 0, total: 0, log: [], record: false, guess: 0, time: 0, hints: {}, phase: 'ready'};
+  S = {v: 7, game: uuid(), sent: false, ids: draw(ROUNDS), round: 0, total: 0, log: [], record: false, guess: 0, time: 0, hints: {}, phase: 'ready'};
   render();
 }
 function startRound() {
@@ -292,6 +317,65 @@ function readAmount() {
   if (v > 0) { if (sig(v * 1e9) !== S.guess) setGuess(v * 1e9); } else showGuess();
 }
 
+// Classement en ligne. Laisser vide pour jouer sans classement.
+const SCORES_URL = 'https://grandcap-scores.grivousgames.workers.dev/';
+let ranks = null, tab = 'today', boardFor = '';
+const uuid = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+function keep(key, v) {
+  try { if (v !== undefined) localStorage.setItem(key, v); return localStorage.getItem(key) || ''; } catch { return v || ''; }
+}
+async function callScores(body) {
+  const r = await fetch(SCORES_URL, {
+    signal: AbortSignal.timeout(10000),
+    ...(body && {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
+  });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error);
+  return data;
+}
+function showRanks() {
+  $('t-today').setAttribute('aria-pressed', tab === 'today');
+  $('t-all').setAttribute('aria-pressed', tab === 'all');
+  const b = ranks?.[tab], me = b?.rows.find(r => r.me);
+  $('top').replaceChildren(...(b?.rows || []).map(r => {
+    const li = document.createElement('li');
+    li.className = (r.me ? 'me' : '') + (r.rank > 10 ? ' far' : '');
+    li.append(...[`${pts(r.rank)}.`, r.name, pts(r.score)].map(t => Object.assign(document.createElement('span'), {textContent: t})));
+    return li;
+  }));
+  if (me) $('bmsg').textContent = `Votre meilleur score vous place ${pts(me.rank)}${me.rank === 1 ? 'er' : 'e'} sur ${pts(b.total)}.`;
+  else if (b && !b.rows.length) $('bmsg').textContent = 'Aucun score pour le moment : à vous d\'ouvrir le classement !';
+  else if (b) $('bmsg').textContent = '';
+}
+// Ouvre le classement une seule fois par partie terminée.
+async function openBoard() {
+  if (!SCORES_URL || boardFor === S.game) return;
+  const game = boardFor = S.game;
+  ranks = null; showRanks();
+  $('join').hidden = !!S.sent; $('send').disabled = false;
+  $('nick').value = keep('grandcap-pseudo');
+  $('bmsg').textContent = 'Chargement du classement…';
+  try { const data = await callScores(); if (boardFor === game && !ranks) { ranks = data; showRanks(); } }
+  catch { if (boardFor === game && !ranks) $('bmsg').textContent = 'Classement indisponible pour le moment.'; }
+}
+async function sendScore(e) {
+  e.preventDefault();
+  const name = $('nick').value.trim(), game = S.game;
+  if (!name || S.sent || $('send').disabled) return;
+  keep('grandcap-pseudo', name);
+  const player = keep('grandcap-joueur') || keep('grandcap-joueur', uuid());
+  $('send').disabled = true; $('bmsg').textContent = 'Enregistrement…';
+  try {
+    const data = await callScores({game, player, name, points: S.log.map(x => x.won)});
+    if (S.game !== game) return;
+    S.sent = true; ranks = data; $('join').hidden = true; showRanks();
+  } catch (err) {
+    if (S.game !== game) return;
+    $('send').disabled = false;
+    $('bmsg').textContent = err instanceof TypeError || err.name === 'TimeoutError' || !err.message ? 'Envoi impossible. Vérifiez votre connexion et réessayez.' : err.message + '.';
+  }
+}
+
 function sentence() {
   if (S.phase === 'ready') return 'Le chrono démarre dès que vous cliquez.';
   if (S.phase === 'end') return `Partie terminée. Votre record : ${pts(best() || S.total)} points.`;
@@ -350,6 +434,9 @@ function render() {
 
   $('total').textContent = pts(S.total);
   $('set').classList.toggle('end', end);
+  $('set').classList.toggle('ranked', end && !!SCORES_URL);
+  $('board').hidden = !end || !SCORES_URL;
+  if (end) openBoard();
   $('won').textContent = shown ? `+${pts(S.last.won)} points` : '';
 
   tick();
@@ -393,6 +480,9 @@ $('ok').onclick = answer;
 $('next').onclick = next;
 $('again').onclick = newGame;
 $('go').onclick = startRound;
+$('join').onsubmit = sendScore;
+$('t-today').onclick = () => { tab = 'today'; showRanks(); };
+$('t-all').onclick = () => { tab = 'all'; showRanks(); };
 // Entrée maintenue ne doit pas enchaîner les entreprises.
 addEventListener('keydown', e => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); }, true);
 setInterval(() => { if (S?.phase === 'guess') tick(); }, 100);
@@ -400,7 +490,7 @@ setInterval(() => { if (S?.phase === 'guess') tick(); }, 100);
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => S);
 const boot = d => {
-  if (d?.v === 6 && d.ids?.length === ROUNDS && d.ids.every(i => byId[i])) { S = d; render(); } else newGame();
+  if (d?.v === 7 && d.ids?.length === ROUNDS && d.ids.every(i => byId[i])) { S = d; render(); } else newGame();
 };
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
 }

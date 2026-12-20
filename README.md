@@ -21,6 +21,7 @@ Ouvrir `index.html` dans un navigateur. Il n'y a rien à installer ni à compile
 | `data.js` | Capitalisations et rangs, généré |
 | `logos.png` | Planche de logos, générée |
 | `update.ps1` | Régénère `data.js` et `logos.png` (Windows, avec Edge ou Chrome) |
+| `cloudflare/worker.js` | Le serveur du classement |
 
 ## Mettre à jour les données
 
@@ -29,6 +30,10 @@ powershell -ExecutionPolicy Bypass -File update.ps1
 ```
 
 Pour ajouter une entreprise, ajouter une ligne dans `companies.csv` avec son symbole sur companiesmarketcap.com, puis relancer le script.
+
+## Classement
+
+Les scores sont enregistrés par un Worker Cloudflare relié à une base D1 sous le nom `DB`. Le code est dans `cloudflare/worker.js` : après une modification, il faut le redéployer sur Cloudflare. L'adresse du Worker est dans `SCORES_URL`, au début du classement dans `index.html`. Laissée vide, elle désactive le classement.
 
 ## Sources
 
