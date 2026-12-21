@@ -137,9 +137,20 @@ header a:focus-visible,#home a:focus-visible{outline-color:#fff}
 .grid span{font-size:15px}
 .grid i{grid-row:1/4;width:56px;height:56px;background:url(logos.png)}
 #sectors{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.live{margin-top:26px;background:var(--deep);color:#fff;border-radius:28px;padding:20px 26px 22px}
+#home .live h2{margin:0}
+.live p{margin:2px 0 14px;font-size:17px}
+#since,#earners b{font-variant-numeric:tabular-nums}
+#earners{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#earners li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 10px;grid-template-rows:auto 1fr auto;background:#fff;color:var(--ink);border-radius:18px;padding:12px}
+#earners i{grid-row:1/3;width:48px;height:48px;background:url(logos.png)}
+#earners strong{font:400 18px/1.1 "Lilita One",sans-serif;align-self:end;overflow-wrap:anywhere}
+#earners span{font-size:13px;line-height:1.2}
+#earners b{grid-column:1/-1;align-self:end;margin-top:8px;font-size:21px;color:#b8255a;white-space:nowrap}
+@media(max-width:1000px){#earners{grid-template-columns:minmax(0,1fr);gap:8px}#earners li{grid-template-rows:auto auto;grid-template-columns:48px minmax(0,1fr) auto;padding:8px 12px}#earners b{grid-area:1/3/3/4;align-self:center;margin:0}}
 
 @media(max-width:700px){
- #home .all{grid-template-columns:minmax(0,1fr);padding:18px}#home .all>*{grid-column:1!important}.pile{grid-row:auto;margin-bottom:12px;grid-template-columns:repeat(4,minmax(0,58px))}
+ #home .all{grid-template-columns:minmax(0,1fr);padding:18px}.live{padding:16px;border-radius:22px;margin-top:20px}.live p{font-size:15px}#earners li{grid-template-columns:36px minmax(0,1fr) auto!important}#earners i{zoom:.75}#earners strong{font-size:16px}#earners b{font-size:18px}#home .all>*{grid-column:1!important}.pile{grid-row:auto;margin-bottom:12px;grid-template-columns:repeat(4,minmax(0,58px))}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid a{grid-template-columns:42px minmax(0,1fr);column-gap:10px;padding:10px}.grid svg{width:42px;height:28px}#sectors{grid-template-columns:repeat(2,minmax(0,1fr))}#sectors a{grid-template-columns:36px minmax(0,1fr);column-gap:8px}#sectors strong{font-size:16px!important}.grid i{zoom:.7}.grid strong{font-size:17px}.grid span{font-size:13px}
  #back{padding:5px 10px;font-size:14px}
  .set.end.ranked{grid-template-columns:minmax(0,1fr)}
@@ -173,6 +184,11 @@ header a:focus-visible,#home a:focus-visible{outline-color:#fff}
 <main class="stage">
   <div id="home" hidden>
     <a class="all" href="#global"><span class="pile" id="pile"></span><strong>Défi global</strong><span class="sub">Les entreprises les plus connues, tous pays confondus</span><span class="rec"></span></a>
+    <section class="live" aria-labelledby="live-t">
+      <h2 id="live-t">Pendant que vous êtes ici</h2>
+      <p>En <span id="since"></span>, ces entreprises ont déjà vendu pour :</p>
+      <ul id="earners"></ul>
+    </section>
     <h2>Par pays</h2>
     <nav id="countries" class="grid" aria-label="Défis par pays"></nav>
     <h2>Par secteur</h2>
@@ -591,6 +607,7 @@ function route() {
   scrollTo(0, 0);
 }
 function showHome() {
+  showEarned();
   const rec = ch => best(undefined, ch) ? `Record : ${pts(best(undefined, ch))}` : '';
   const card = (id, name, icon) => `<a href="#${id}">${icon}<strong>${name}</strong><span>${inPlay(id).length} entreprises</span><span class="rec">${rec(id)}</span></a>`;
   $('countries').innerHTML = COUNTRIES.map(([id, name, flag]) => card(id, name, `<svg viewBox="0 0 30 20" aria-hidden="true">${flag}</svg>`)).join('');
@@ -601,6 +618,35 @@ function showHome() {
 $('pile').innerHTML = '<i></i>'.repeat(8);
 ['AAPL', 'MCD', 'RACE', 'NFLX', 'KO', '7974.T', 'SPOT', 'SBUX'].forEach((id, i) => putLogo($('pile').children[i], byId[id], 58));
 addEventListener('hashchange', route);
+// Compteurs de l'accueil : ce que ces entreprises ont vendu depuis l'arrivée du joueur, en répartissant leurs
+// 12 mois de chiffre d'affaires sur chaque seconde. L'arrivée est gardée tant que l'onglet reste ouvert.
+const arrival = (() => {
+  try {
+    const t = Number(sessionStorage.getItem('ca-arrivee'));
+    if (t > 0 && t <= Date.now()) return t;
+    sessionStorage.setItem('ca-arrivee', Date.now());
+  } catch {}
+  return Date.now();
+})();
+const biggest = test => sorted.findLast(test);
+const EARNERS = [
+  ['N° 1 mondial', biggest(() => true)], ['N° 1 français', biggest(c => c.country === 'France')],
+  ['N° 1 automobile', biggest(c => c.sector === 'automobile')], ['N° 1 jeux vidéo', biggest(c => c.sector === 'jeux-video')],
+  ['Mesure de la radioactivité', byId.MIR]
+].filter(([, c]) => c);
+$('earners').replaceChildren(...EARNERS.map(([label, c]) => {
+  const li = document.createElement('li');
+  li.innerHTML = '<i></i><strong></strong><span></span><b></b>';
+  putLogo(li.children[0], c, 48);
+  li.children[1].textContent = c.name; li.children[2].textContent = label;
+  return li;
+}));
+function showEarned() {
+  const s = Math.max(0, (Date.now() - arrival) / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+  $('since').textContent = [h && `${h} h`, (h || m) && `${m} min`, `${Math.floor(s) % 60} s`].filter(Boolean).join(' ');
+  EARNERS.forEach(([, c], i) => { $('earners').children[i].lastChild.textContent = `${pts(Math.floor(c.revenue / 31536000 * s))} $`; });
+}
+setInterval(() => { if (!$('home').hidden) showEarned(); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 1000 : 100);
 route();
 }
 </script>
