@@ -1,4 +1,4 @@
-# Le Grand Cap
+# CapitalisationGuesser
 
 Jeu de navigateur : devinez la capitalisation boursière de 5 entreprises, dans un défi global, par pays ou par secteur.
 

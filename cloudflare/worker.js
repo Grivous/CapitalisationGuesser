@@ -1,4 +1,4 @@
-// Classement du Grand Cap : Cloudflare Worker + base D1 liée sous le nom DB.
+// Classement de CapitalisationGuesser : Cloudflare Worker + base D1 liée sous le nom DB.
 // GET  /?challenge=france  -> classement du défi (« global » par défaut)
 // POST /  -> enregistre une partie, puis renvoie le classement avec la place du joueur
 const ORIGINS = ['https://grivous.github.io'];
