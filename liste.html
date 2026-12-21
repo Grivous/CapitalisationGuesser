@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Entreprises du Grand Cap</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--teal:#0c7c80;--deep:#073f47;--pink:#e8427c;--sun:#ffc93c;--ink:#10262b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--teal);color:var(--ink);font:400 16px/1.4 Outfit,system-ui,sans-serif}
+h1{margin:0;font:400 32px/1.05 "Lilita One",sans-serif}
+header{background:var(--deep);color:#fff;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+header p{margin:0}header a{color:var(--sun);margin-left:auto}
+.tools{position:sticky;top:0;z-index:2;background:var(--sun);padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:0 4px 0 #c08d0d}
+input,select,.tools button{min-height:44px;font:600 16px Outfit,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:12px;padding:6px 12px}
+input{flex:1 1 200px}
+.tools button{cursor:pointer}.tools #copy{background:var(--pink);border-color:var(--pink);color:#fff}
+.tools button:disabled{opacity:.5;cursor:default}
+#info{flex-basis:100%;margin:0;font-weight:600}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.note{max-width:1400px;margin:0 auto;padding:16px 16px 0;color:#fff}
+#list{list-style:none;margin:0 auto;padding:20px 16px 40px;max-width:1400px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+#list li{background:#fff;border-radius:16px;box-shadow:0 5px 0 var(--deep);padding:12px 14px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:2px 14px;align-content:start}
+#list li.changed{outline:4px solid var(--sun)}
+.logo{grid-row:1/4;width:72px;height:72px;background:url(logos.png) 0 0/1152px auto}
+#list strong{font:400 20px/1.1 "Lilita One",sans-serif;overflow-wrap:anywhere}
+#list p{margin:0;font-size:15px}
+dl{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:6px 0 0;padding-top:8px;border-top:1px solid #10262b26;font-size:15px}
+dt{font-weight:600}dd{margin:0}
+.stars{display:flex;margin-left:-8px}
+.stars button{width:44px;height:44px;border:0;background:none;padding:6px;cursor:pointer;fill:#d3dcdd}
+.stars button.on{fill:#e0a100}.stars button:hover{fill:var(--pink)}
+@media(max-width:700px){.tools{position:static}#list{grid-template-columns:minmax(0,1fr)}}
+.stars svg{width:30px;height:30px;display:block}
+</style>
+</head>
+<body>
+<header><h1>Entreprises</h1><p id="counts"></p><a href="index.html">Retour au jeu</a></header>
+<div class="tools">
+  <input id="q" type="search" placeholder="Nom ou activité" aria-label="Rechercher par nom ou activité">
+  <select id="country" aria-label="Pays"><option value="">Tous les pays</option></select>
+  <select id="level" aria-label="Difficulté"><option value="">Toutes difficultés</option><option value="1">1 étoile, facile</option><option value="2">2 étoiles, moyen</option><option value="3">3 étoiles, difficile</option><option value="x">Notes modifiées</option></select>
+  <select id="sort" aria-label="Tri"><option value="name">Par nom</option><option value="cap">Par capitalisation</option><option value="stars">Par difficulté</option></select>
+  <button id="copy" disabled>Copier mes modifications</button>
+  <button id="undo" disabled>Tout annuler</button>
+  <p id="info" role="status"></p>
+</div>
+<p class="note">Comparaison et fourchette sont des exemples : le jeu les tire au hasard à chaque partie.</p>
+<ul id="list"></ul>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), KEY = 'grandcap-etoiles';
+const WORDS = ['', 'facile', 'moyen', 'difficile'];
+const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+// Notes modifiées ici, gardées dans ce navigateur jusqu'à leur report dans companies.csv.
+let edits = {};
+try { edits = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+for (const id in edits) if (!byId[id] || byId[id].stars === edits[id]) delete edits[id];
+const level = c => edits[c.id] || c.stars;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(edits)); } catch {} };
+
+const items = COMPANIES.map((c, i) => {
+  const li = document.createElement('li');
+  li.innerHTML = '<div class="logo"></div><strong></strong><p></p><div class="stars" role="group"></div><dl></dl>';
+  const [logo, name, where, stars, dl] = li.children, h = makeHints(c);
+  logo.style.backgroundPosition = `${-72 * (i % 16)}px ${-72 * Math.floor(i / 16)}px`;
+  name.textContent = c.name; where.textContent = `${c.country} · ${fmt(c.cap)}`;
+  dl.append(...[['Activité', h.does], ['Rang mondial', h.rank], ['Comparaison', h.peers], ['Fourchette', h.range]].flatMap(([t, d]) => [
+    Object.assign(document.createElement('dt'), {textContent: t}), Object.assign(document.createElement('dd'), {textContent: d.text})]));
+  stars.setAttribute('aria-label', `Difficulté de ${c.name}`);
+  stars.innerHTML = [1, 2, 3].map(n => `<button data-n="${n}" title="${n} sur 3, ${WORDS[n]}" aria-label="${n} sur 3, ${WORDS[n]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></button>`).join('');
+  stars.onclick = e => {
+    const n = Number(e.target.closest('button')?.dataset.n);
+    if (!n) return;
+    if (n === c.stars) delete edits[c.id]; else edits[c.id] = n;
+    save(); paint(item); summary();
+  };
+  const item = {c, li, buttons: [...stars.children], text: plain(`${c.name} ${c.does}`)};
+  paint(item);
+  return item;
+});
+
+function paint({c, li, buttons}) {
+  const n = level(c);
+  buttons.forEach((b, i) => { b.classList.toggle('on', i < n); b.setAttribute('aria-pressed', i + 1 === n); });
+  li.classList.toggle('changed', c.id in edits);
+}
+function summary() {
+  const n = Object.keys(edits).length, count = [1, 2, 3].map(l => COMPANIES.filter(c => level(c) === l).length);
+  $('counts').textContent = `${count[0]} faciles, ${count[1]} moyennes, ${count[2]} difficiles`;
+  $('copy').disabled = $('undo').disabled = !n;
+  const shown = $('list').children.length;
+  $('info').textContent = `${shown} entreprise${shown > 1 ? 's' : ''} affichée${shown > 1 ? 's' : ''}${n ? `, ${n} note${n > 1 ? 's' : ''} modifiée${n > 1 ? 's' : ''}` : ''}`;
+}
+function filter() {
+  const q = plain($('q').value.trim()), country = $('country').value, lv = $('level').value, by = $('sort').value;
+  const order = {name: (a, b) => a.name.localeCompare(b.name, 'fr'), cap: (a, b) => b.cap - a.cap, stars: (a, b) => level(a) - level(b) || a.name.localeCompare(b.name, 'fr')}[by];
+  $('list').replaceChildren(...items
+    .filter(({c, text}) => text.includes(q) && (!country || c.country === country) && (!lv || (lv === 'x' ? c.id in edits : level(c) === Number(lv))))
+    .sort((a, b) => order(a.c, b.c)).map(x => x.li));
+  summary();
+}
+
+$('country').append(...[...new Set(COMPANIES.map(c => c.country))].sort((a, b) => a.localeCompare(b, 'fr')).map(n => new Option(n, n)));
+for (const id of ['q', 'country', 'level', 'sort']) $(id).oninput = filter;
+$('copy').onclick = async () => {
+  const text = Object.entries(edits).map(([id, n]) => `${id}|${byId[id].name}|${n}`).join('\n');
+  try { await navigator.clipboard.writeText(text); $('info').textContent = 'Modifications copiées : collez-les à Claude.'; }
+  catch { $('info').textContent = 'Copie refusée par le navigateur.'; }
+};
+$('undo').onclick = () => { edits = {}; save(); items.forEach(paint); filter(); };
+filter();
+}
+</script>
+</body>
+</html>

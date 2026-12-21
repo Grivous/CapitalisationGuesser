@@ -46,7 +46,7 @@ try {
 } finally { Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue }
 
 $rows = $kept | ForEach-Object {
-  [pscustomobject]@{ id = $_.id; name = $_.name; does = $_.does; cap = [long]$caps[$_.id]; rank = [int]$ranks[$_.id] } | ConvertTo-Json -Compress
+  [pscustomobject]@{ id = $_.id; name = $_.name; does = $_.does; country = $_.country; stars = [int]$_.stars; cap = [long]$caps[$_.id]; rank = [int]$ranks[$_.id] } | ConvertTo-Json -Compress
 }
 $js = "const CAP_DATE = `"$(Get-Date -Format 'yyyy-MM-dd')`";`nconst COMPANIES = [`n" + ($rows -join ",`n") + "`n];`n"
 [IO.File]::WriteAllText("$PSScriptRoot\data.js", $js, $utf8)
