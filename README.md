@@ -1,6 +1,6 @@
 # Le Grand Cap
 
-Jeu de navigateur : devinez la capitalisation boursière de 5 entreprises, dans un défi global (429 entreprises) ou par pays.
+Jeu de navigateur : devinez la capitalisation boursière de 5 entreprises, dans un défi global, par pays ou par secteur.
 
 ## Règles
 
@@ -10,7 +10,7 @@ Jeu de navigateur : devinez la capitalisation boursière de 5 entreprises, dans 
 
 ## Défis
 
-Chaque défi a son adresse (`#global`, `#france`, `#japon`…), son record et son classement. Pour ajouter un pays, ajouter une ligne dans `COUNTRIES` dans `index.html` : le nom doit être celui de la colonne `country` de `companies.csv`.
+Chaque défi a son adresse (`#global`, `#france`, `#automobile`…), son record et son classement. Pour ajouter un pays, ajouter une ligne dans `COUNTRIES` dans `index.html` : le nom doit être celui de la colonne `country` de `companies.csv`. Un secteur s'ajoute dans `SECTORS` (`common.js`), avec son logo dans `EMBLEMS` (`index.html`).
 
 ## Lancer le jeu
 
@@ -43,7 +43,11 @@ Les scores sont enregistrés par un Worker Cloudflare relié à une base D1 sous
 
 ## Difficulté
 
-La colonne `stars` de `companies.csv` note la notoriété de chaque entreprise : 1 facile, 2 moyen, 3 difficile. Le jeu ne s'en sert pas encore.
+La colonne `stars` de `companies.csv` note la notoriété de chaque entreprise : 1 facile, 2 moyen, 3 difficile. Une partie compte 3 faciles et 2 moyennes dans le défi global, et 2 faciles, 2 moyennes et 1 difficile dans tous les autres (réglage `MIX` dans `index.html`). S'il en manque dans une catégorie, le jeu complète avec les autres.
+
+## Secteurs
+
+La colonne `sector` de `companies.csv` donne le secteur de chaque entreprise, parmi ceux de `SECTORS` dans `common.js`. Elle sert de filtre dans `liste.html` et définit les défis par secteur.
 
 ## Sources
 

@@ -1,431 +1,504 @@
-id|name|does|hq|country|stars
-AAPL|Apple|Smartphones, ordinateurs et services|Cupertino, États-Unis|États-Unis|1
-NVDA|NVIDIA|Processeurs graphiques et puces pour l'IA|Santa Clara, États-Unis|États-Unis|1
-MSFT|Microsoft|Logiciels et cloud|Redmond, États-Unis|États-Unis|1
-TSM|TSMC|Fabrication de puces électroniques|Hsinchu, Taïwan|Taïwan|2
-2222.SR|Saudi Aramco|Pétrole et gaz|Dhahran, Arabie saoudite|Arabie saoudite|2
-WMT|Walmart|Grande distribution|Bentonville, États-Unis|États-Unis|2
-LLY|Eli Lilly|Médicaments|Indianapolis, États-Unis|États-Unis|2
-V|Visa|Réseau de paiement|San Francisco, États-Unis|États-Unis|1
-005930.KS|Samsung Electronics|Électronique et mémoires|Suwon, Corée du Sud|Corée du Sud|1
-MC.PA|LVMH|Luxe : mode, vins, parfums, joaillerie|Paris, France|France|1
-RMS.PA|Hermès|Maroquinerie et mode de luxe|Paris, France|France|1
-OR.PA|L'Oréal|Cosmétiques|Clichy, France|France|1
-TTE|TotalEnergies|Pétrole, gaz et électricité|Courbevoie, France|France|1
-SNY|Sanofi|Médicaments et vaccins|Paris, France|France|1
-AIR.PA|Airbus|Avions, hélicoptères et défense|Toulouse, France (siège social à Leyde, Pays-Bas)|France|1
-AI.PA|Air Liquide|Gaz industriels et médicaux|Paris, France|France|2
-BNP.PA|BNP Paribas|Banque|Paris, France|France|1
-CA.PA|Carrefour|Grande distribution|Massy, France|France|1
-RNO.PA|Renault|Automobile|Boulogne-Billancourt, France|France|1
-AF.PA|Air France-KLM|Transport aérien|Paris, France|France|1
-UBI.PA|Ubisoft|Jeux vidéo|Saint-Mandé, France|France|1
-BN.PA|Danone|Produits laitiers et eaux|Paris, France|France|1
-RI.PA|Pernod Ricard|Vins et spiritueux|Paris, France|France|2
-ML.PA|Michelin|Pneumatiques|Clermont-Ferrand, France|France|1
-ORA.PA|Orange|Télécoms|Issy-les-Moulineaux, France|France|1
-BB.PA|BIC|Stylos, briquets et rasoirs|Clichy, France|France|1
-ASML|ASML|Machines de lithographie pour puces|Veldhoven, Pays-Bas|Pays-Bas|2
-SAP|SAP|Logiciels d'entreprise|Walldorf, Allemagne|Allemagne|2
-NESN.SW|Nestlé|Agroalimentaire|Vevey, Suisse|Suisse|1
-NVO|Novo Nordisk|Traitements du diabète et de l'obésité|Bagsværd, Danemark|Danemark|2
-TM|Toyota|Automobile|Toyota, Japon|Japon|1
-7974.T|Nintendo|Consoles et jeux vidéo|Kyoto, Japon|Japon|1
-SONY|Sony|Électronique, jeux, musique et cinéma|Tokyo, Japon|Japon|1
-RACE|Ferrari|Voitures de sport|Maranello, Italie|Italie|1
-VOW3.DE|Volkswagen|Automobile|Wolfsburg, Allemagne|Allemagne|1
-BMW.DE|BMW|Automobile et motos|Munich, Allemagne|Allemagne|1
-ADS.DE|Adidas|Articles de sport|Herzogenaurach, Allemagne|Allemagne|1
-PUM.DE|Puma|Articles de sport|Herzogenaurach, Allemagne|Allemagne|1
-ITX.MC|Inditex|Mode : Zara, Massimo Dutti, Bershka|Arteixo, Espagne|Espagne|2
-HM-B.ST|H&M|Mode|Stockholm, Suède|Suède|1
-SPOT|Spotify|Musique et podcasts en streaming|Stockholm, Suède|Suède|1
-KO|Coca-Cola|Boissons|Atlanta, États-Unis|États-Unis|1
-MCD|McDonald's|Restauration rapide|Chicago, États-Unis|États-Unis|1
-NKE|Nike|Articles de sport|Beaverton, États-Unis|États-Unis|1
-SBUX|Starbucks|Cafés|Seattle, États-Unis|États-Unis|1
-NFLX|Netflix|Vidéo en streaming|Los Gatos, États-Unis|États-Unis|1
-DIS|Walt Disney|Cinéma, streaming et parcs|Burbank, États-Unis|États-Unis|1
-ABNB|Airbnb|Location de logements entre particuliers|San Francisco, États-Unis|États-Unis|1
-UBER|Uber|VTC et livraison|San Francisco, États-Unis|États-Unis|1
-F|Ford|Automobile|Dearborn, États-Unis|États-Unis|1
-RDDT|Reddit|Forums et communautés en ligne|San Francisco, États-Unis|États-Unis|2
-PINS|Pinterest|Partage d'images et d'idées|San Francisco, États-Unis|États-Unis|1
-DUOL|Duolingo|Apprentissage des langues|Pittsburgh, États-Unis|États-Unis|1
-PTON|Peloton|Vélos connectés et cours de sport|New York, États-Unis|États-Unis|2
-GPRO|GoPro|Caméras d'action|San Mateo, États-Unis|États-Unis|1
-CROX|Crocs|Chaussures|Broomfield, États-Unis|États-Unis|1
-HAS|Hasbro|Jouets et jeux : Monopoly, Magic|Rhode Island, États-Unis|États-Unis|2
-MAT|Mattel|Jouets : Barbie, Hot Wheels|El Segundo, États-Unis|États-Unis|1
-HSY|Hershey|Chocolat et confiserie|Hershey, États-Unis|États-Unis|2
-TCEHY|Tencent|Jeux vidéo et messagerie WeChat|Shenzhen, Chine|Chine|2
-BABA|Alibaba|Commerce en ligne et cloud|Hangzhou, Chine|Chine|1
-MELI|MercadoLibre|Commerce en ligne et paiement|Montevideo, Uruguay|Argentine|3
-RYAAY|Ryanair|Compagnie aérienne à bas coût|Dublin, Irlande|Irlande|1
-SHOP|Shopify|Boutiques en ligne pour commerçants|Ottawa, Canada|Canada|2
-YETI|YETI|Glacières et gourdes|Austin, États-Unis|États-Unis|3
-ETSY|Etsy|Vente en ligne d'objets faits main|New York, États-Unis|États-Unis|2
-DPZ|Domino's Pizza|Pizzas livrées|Ann Arbor, États-Unis|États-Unis|1
-TRIP|Tripadvisor|Avis et réservations de voyage|Needham, États-Unis|États-Unis|1
-GOOG|Alphabet (Google)|Moteur de recherche, publicité et cloud|Mountain View, États-Unis|États-Unis|1
-AMZN|Amazon|Commerce en ligne et cloud|Seattle, États-Unis|États-Unis|1
-META|Meta|Réseaux sociaux : Facebook, Instagram, WhatsApp|Menlo Park, États-Unis|États-Unis|1
-TSLA|Tesla|Voitures électriques|Austin, États-Unis|États-Unis|1
-SPCX|SpaceX|Fusées et internet par satellite|Starbase, États-Unis|États-Unis|1
-BRK-B|Berkshire Hathaway|Holding d'investissement de Warren Buffett|Omaha, États-Unis|États-Unis|2
-JPM|JPMorgan Chase|Banque|New York, États-Unis|États-Unis|2
-MA|Mastercard|Réseau de paiement|Purchase, États-Unis|États-Unis|1
-AXP|American Express|Cartes de paiement|New York, États-Unis|États-Unis|2
-PYPL|PayPal|Paiement en ligne|San José, États-Unis|États-Unis|1
-GS|Goldman Sachs|Banque d'affaires|New York, États-Unis|États-Unis|2
-COIN|Coinbase|Plateforme de cryptomonnaies|États-Unis|États-Unis|2
-HOOD|Robinhood|Courtage en ligne|Menlo Park, États-Unis|États-Unis|3
-AMD|AMD|Processeurs et cartes graphiques|Santa Clara, États-Unis|États-Unis|2
-INTC|Intel|Processeurs|Santa Clara, États-Unis|États-Unis|1
-QCOM|Qualcomm|Puces pour smartphones|San Diego, États-Unis|États-Unis|2
-IBM|IBM|Informatique et services aux entreprises|Armonk, États-Unis|États-Unis|1
-ORCL|Oracle|Bases de données et cloud|Austin, États-Unis|États-Unis|2
-CRM|Salesforce|Logiciels de relation client|San Francisco, États-Unis|États-Unis|2
-ADBE|Adobe|Logiciels de création : Photoshop, Acrobat|San José, États-Unis|États-Unis|1
-CSCO|Cisco|Équipements réseau|San José, États-Unis|États-Unis|2
-HPQ|HP|Ordinateurs et imprimantes|Palo Alto, États-Unis|États-Unis|1
-DELL|Dell|Ordinateurs et serveurs|Round Rock, États-Unis|États-Unis|1
-PLTR|Palantir|Logiciels d'analyse de données|États-Unis|États-Unis|2
-ZM|Zoom|Visioconférence|San José, États-Unis|États-Unis|1
-DBX|Dropbox|Stockage de fichiers en ligne|San Francisco, États-Unis|États-Unis|2
-FIG|Figma|Logiciel de design en ligne|San Francisco, États-Unis|États-Unis|3
-SNAP|Snap|Messagerie Snapchat|Santa Monica, États-Unis|États-Unis|1
-MTCH|Match Group|Sites de rencontres : Tinder, Hinge|Dallas, États-Unis|États-Unis|3
-BMBL|Bumble|Application de rencontres|Austin, États-Unis|États-Unis|2
-GRND|Grindr|Application de rencontres|West Hollywood, États-Unis|États-Unis|2
-EBAY|eBay|Enchères et vente en ligne|San José, États-Unis|États-Unis|1
-BKNG|Booking Holdings|Réservation de voyages : Booking.com, Kayak|Norwalk, États-Unis|États-Unis|1
-EXPE|Expedia|Réservation de voyages|Seattle, États-Unis|États-Unis|2
-LYFT|Lyft|VTC|San Francisco, États-Unis|États-Unis|2
-DASH|DoorDash|Livraison de repas|San Francisco, États-Unis|États-Unis|3
-RBLX|Roblox|Plateforme de jeux vidéo|San Mateo, États-Unis|États-Unis|1
-TTWO|Take-Two Interactive|Jeux vidéo : GTA, NBA 2K|New York, États-Unis|États-Unis|2
-GME|GameStop|Magasins de jeux vidéo|Grapevine, États-Unis|États-Unis|2
-U|Unity|Moteur de jeux vidéo|San Francisco, États-Unis|États-Unis|3
-CMCSA|Comcast|Câble, NBCUniversal et parcs Universal|Philadelphie, États-Unis|États-Unis|3
-NYT|The New York Times|Presse|New York, États-Unis|États-Unis|2
-WMG|Warner Music Group|Maison de disques|New York, États-Unis|États-Unis|2
-LYV|Live Nation|Concerts et billetterie Ticketmaster|Beverly Hills, États-Unis|États-Unis|3
-AMC|AMC Entertainment|Salles de cinéma|Leawood, États-Unis|États-Unis|3
-IMAX|IMAX|Salles et caméras grand format|Mississauga, Canada|Canada|2
-SIRI|Sirius XM|Radio par satellite|New York, États-Unis|États-Unis|3
-SONO|Sonos|Enceintes connectées|Santa Barbara, États-Unis|États-Unis|2
-GRMN|Garmin|Montres connectées et GPS|Schaffhouse, Suisse|Suisse|2
-LOGI|Logitech|Souris, claviers et webcams|Lausanne, Suisse|Suisse|2
-CRSR|Corsair|Matériel pour joueurs|Milpitas, États-Unis|États-Unis|3
-T|AT&T|Télécoms|Dallas, États-Unis|États-Unis|2
-VZ|Verizon|Télécoms|New York, États-Unis|États-Unis|3
-PEP|PepsiCo|Boissons et snacks : Pepsi, Lay's|Purchase, États-Unis|États-Unis|1
-MNST|Monster Beverage|Boissons énergisantes|Corona, États-Unis|États-Unis|2
-CELH|Celsius|Boissons énergisantes|Boca Raton, États-Unis|États-Unis|3
-KHC|Kraft Heinz|Agroalimentaire : ketchup, fromages|Chicago, États-Unis|États-Unis|2
-MDLZ|Mondelez|Biscuits et chocolat : Oreo, Milka, Toblerone|Chicago, États-Unis|États-Unis|3
-GIS|General Mills|Céréales et Häagen-Dazs|Minneapolis, États-Unis|États-Unis|3
-CPB|Campbell's|Soupes et biscuits|Camden, États-Unis|États-Unis|2
-BYND|Beyond Meat|Viande végétale|El Segundo, États-Unis|États-Unis|3
-TR|Tootsie Roll|Confiserie|Chicago, États-Unis|États-Unis|3
-YUM|Yum! Brands|Restauration rapide : KFC, Pizza Hut, Taco Bell|Louisville, États-Unis|États-Unis|2
-QSR|Restaurant Brands|Restauration rapide : Burger King, Popeyes|Toronto, Canada|Canada|3
-CMG|Chipotle|Restauration mexicaine|Newport Beach, États-Unis|États-Unis|3
-WEN|Wendy's|Restauration rapide|Dublin (Ohio), États-Unis|États-Unis|3
-PZZA|Papa Johns|Pizzas livrées|Atlanta, États-Unis|États-Unis|3
-SHAK|Shake Shack|Burgers|New York, États-Unis|États-Unis|3
-DNUT|Krispy Kreme|Donuts|Charlotte, États-Unis|États-Unis|2
-CAVA|Cava|Restauration méditerranéenne|Washington, États-Unis|États-Unis|3
-COST|Costco|Magasins-entrepôts|Issaquah, États-Unis|États-Unis|2
-TGT|Target|Grande distribution|Minneapolis, États-Unis|États-Unis|3
-HD|Home Depot|Bricolage|Atlanta, États-Unis|États-Unis|3
-BBY|Best Buy|Magasins d'électronique|Richfield, États-Unis|États-Unis|3
-M|Macy's|Grands magasins|New York, États-Unis|États-Unis|3
-GAP|Gap|Mode|San Francisco, États-Unis|États-Unis|2
-ANF|Abercrombie & Fitch|Mode, avec Hollister|New Albany, États-Unis|États-Unis|2
-AEO|American Eagle|Mode|Pittsburgh, États-Unis|États-Unis|3
-VSXY|Victoria's Secret|Lingerie|Reynoldsburg, États-Unis|États-Unis|2
-LEVI|Levi's|Jeans|San Francisco, États-Unis|États-Unis|1
-RL|Ralph Lauren|Mode|New York, États-Unis|États-Unis|1
-PVH|PVH|Mode : Calvin Klein, Tommy Hilfiger|New York, États-Unis|États-Unis|3
-TPR|Tapestry|Maroquinerie : Coach, Kate Spade|New York, États-Unis|États-Unis|3
-CPRI|Capri Holdings|Mode : Michael Kors, Jimmy Choo|New York, États-Unis|États-Unis|3
-VFC|VF Corporation|Vêtements : The North Face, Vans, Timberland|Denver, États-Unis|États-Unis|3
-COLM|Columbia|Vêtements de plein air|Portland, États-Unis|États-Unis|2
-UA|Under Armour|Vêtements de sport|Baltimore, États-Unis|États-Unis|2
-LULU|Lululemon|Vêtements de yoga et de sport|Vancouver, Canada|Canada|2
-DECK|Deckers|Chaussures : UGG, Hoka|Goleta, États-Unis|États-Unis|3
-BIRK|Birkenstock|Sandales|Linz am Rhein, Allemagne|Allemagne|1
-ONON|On|Chaussures de course|Zurich, Suisse|Suisse|3
-FOSL|Fossil|Montres et accessoires|Richardson, États-Unis|États-Unis|2
-EL|Estée Lauder|Cosmétiques|New York, États-Unis|États-Unis|2
-PG|Procter & Gamble|Hygiène et entretien : Pampers, Gillette, Ariel|Cincinnati, États-Unis|États-Unis|2
-CL|Colgate-Palmolive|Dentifrice et savons|New York, États-Unis|États-Unis|2
-JNJ|Johnson & Johnson|Médicaments et matériel médical|New Brunswick, États-Unis|États-Unis|2
-PFE|Pfizer|Médicaments et vaccins|New York, États-Unis|États-Unis|1
-MRNA|Moderna|Vaccins à ARN messager|Cambridge, États-Unis|États-Unis|2
-GM|General Motors|Automobile : Chevrolet, Cadillac|Détroit, États-Unis|États-Unis|2
-RIVN|Rivian|Pick-up et SUV électriques|Irvine, États-Unis|États-Unis|3
-LCID|Lucid|Berlines électriques|Newark (Californie), États-Unis|États-Unis|3
-HOG|Harley-Davidson|Motos|Milwaukee, États-Unis|États-Unis|1
-GT|Goodyear|Pneumatiques|Akron, États-Unis|États-Unis|2
-HTZ|Hertz|Location de voitures|Estero, États-Unis|États-Unis|1
-CAR|Avis Budget|Location de voitures|Parsippany, États-Unis|États-Unis|1
-BA|Boeing|Avions et défense|Arlington, États-Unis|États-Unis|1
-LMT|Lockheed Martin|Défense : avions F-35, missiles|Bethesda, États-Unis|États-Unis|2
-CAT|Caterpillar|Engins de chantier|Irving, États-Unis|États-Unis|2
-DE|John Deere|Tracteurs et machines agricoles|Moline, États-Unis|États-Unis|2
-MMM|3M|Adhésifs et abrasifs : Post-it, Scotch|Saint Paul, États-Unis|États-Unis|2
-FDX|FedEx|Livraison de colis|Memphis, États-Unis|États-Unis|1
-UPS|UPS|Livraison de colis|Atlanta, États-Unis|États-Unis|1
-DAL|Delta Air Lines|Compagnie aérienne|Atlanta, États-Unis|États-Unis|2
-AAL|American Airlines|Compagnie aérienne|Fort Worth, États-Unis|États-Unis|2
-XOM|ExxonMobil|Pétrole et gaz|Spring, États-Unis|États-Unis|2
-CVX|Chevron|Pétrole et gaz|Houston, États-Unis|États-Unis|2
-MAR|Marriott|Hôtels|Bethesda, États-Unis|États-Unis|2
-HLT|Hilton|Hôtels|McLean, États-Unis|États-Unis|1
-CCL|Carnival|Croisières, avec Costa|Miami, États-Unis|États-Unis|3
-FUN|Six Flags|Parcs d'attractions|Charlotte, États-Unis|États-Unis|3
-PLNT|Planet Fitness|Salles de sport|Hampton, États-Unis|États-Unis|3
-WHR|Whirlpool|Électroménager|Benton Harbor, États-Unis|États-Unis|2
-SN|SharkNinja|Petit électroménager : Ninja, Shark|Needham, États-Unis|États-Unis|3
-HLF|Herbalife|Compléments alimentaires|Los Angeles, États-Unis|États-Unis|3
-FNKO|Funko|Figurines Pop!|Everett, États-Unis|États-Unis|2
-MANU|Manchester United|Club de football|Manchester, Royaume-Uni|Royaume-Uni|1
-TKO|TKO Group|Sports de combat : UFC, WWE|New York, États-Unis|États-Unis|3
-BUD|AB InBev|Bières : Budweiser, Corona, Stella Artois|Louvain, Belgique|Belgique|3
-HEIA.AS|Heineken|Bières|Amsterdam, Pays-Bas|Pays-Bas|1
-CARL-B.CO|Carlsberg|Bières, avec 1664|Copenhague, Danemark|Danemark|2
-DEO|Diageo|Spiritueux : Johnnie Walker, Smirnoff, Guinness|Londres, Royaume-Uni|Royaume-Uni|3
-CPR.MI|Campari|Spiritueux : Campari, Aperol|Sesto San Giovanni, Italie|Italie|2
-PM|Philip Morris International|Tabac : Marlboro hors États-Unis|Stamford, États-Unis|États-Unis|2
-UL|Unilever|Hygiène et alimentation : Dove, Axe, Knorr|Londres, Royaume-Uni|Royaume-Uni|2
-SHEL|Shell|Pétrole et gaz|Londres, Royaume-Uni|Royaume-Uni|1
-BP|BP|Pétrole et gaz|Londres, Royaume-Uni|Royaume-Uni|1
-HSBC|HSBC|Banque|Londres, Royaume-Uni|Royaume-Uni|2
-VOD|Vodafone|Télécoms|Newbury, Royaume-Uni|Royaume-Uni|2
-AZN|AstraZeneca|Médicaments et vaccins|Cambridge, Royaume-Uni|Royaume-Uni|2
-BRBY.L|Burberry|Mode de luxe|Londres, Royaume-Uni|Royaume-Uni|1
-RR.L|Rolls-Royce|Moteurs d'avion|Londres, Royaume-Uni|Royaume-Uni|1
-AML.L|Aston Martin|Voitures de sport|Gaydon, Royaume-Uni|Royaume-Uni|1
-EZJ.L|easyJet|Compagnie aérienne à bas coût|Luton, Royaume-Uni|Royaume-Uni|1
-TSCO.L|Tesco|Grande distribution|Welwyn Garden City, Royaume-Uni|Royaume-Uni|2
-MKS.L|Marks & Spencer|Grands magasins et alimentation|Londres, Royaume-Uni|Royaume-Uni|2
-JD.L|JD Sports|Magasins de sport|Bury, Royaume-Uni|Royaume-Uni|2
-GAW.L|Games Workshop|Figurines Warhammer|Nottingham, Royaume-Uni|Royaume-Uni|3
-KGF.L|Kingfisher|Bricolage : Castorama, Brico Dépôt|Londres, Royaume-Uni|Royaume-Uni|3
-MBG.DE|Mercedes-Benz|Automobile|Stuttgart, Allemagne|Allemagne|1
-P911.DE|Porsche|Voitures de sport|Stuttgart, Allemagne|Allemagne|1
-SIE.DE|Siemens|Équipements industriels|Munich, Allemagne|Allemagne|1
-ALV.DE|Allianz|Assurance|Munich, Allemagne|Allemagne|1
-BAYN.DE|Bayer|Pharmacie et agrochimie|Leverkusen, Allemagne|Allemagne|1
-DTE.DE|Deutsche Telekom|Télécoms|Bonn, Allemagne|Allemagne|2
-DHL.DE|DHL Group|Livraison et logistique|Bonn, Allemagne|Allemagne|1
-LHA.DE|Lufthansa|Compagnie aérienne|Cologne, Allemagne|Allemagne|1
-BOSS.DE|Hugo Boss|Mode|Metzingen, Allemagne|Allemagne|1
-BEI.DE|Beiersdorf|Cosmétiques : Nivea|Hambourg, Allemagne|Allemagne|3
-HEN3.DE|Henkel|Lessives et colles : Schwarzkopf, Loctite|Düsseldorf, Allemagne|Allemagne|2
-ZAL.DE|Zalando|Mode en ligne|Berlin, Allemagne|Allemagne|1
-HFG.DE|HelloFresh|Repas à cuisiner livrés|Berlin, Allemagne|Allemagne|2
-DHER.F|Delivery Hero|Livraison de repas|Berlin, Allemagne|Allemagne|3
-TMV.DE|TeamViewer|Logiciel de prise en main à distance|Göppingen, Allemagne|Allemagne|2
-BVB.F|Borussia Dortmund|Club de football|Dortmund, Allemagne|Allemagne|2
-JUVE.MI|Juventus|Club de football|Turin, Italie|Italie|1
-1913.HK|Prada|Mode de luxe|Milan, Italie|Italie|1
-MONC.MI|Moncler|Doudounes de luxe|Milan, Italie|Italie|2
-PIRC.MI|Pirelli|Pneumatiques|Milan, Italie|Italie|1
-PIA.MI|Piaggio|Scooters : Vespa|Pontedera, Italie|Italie|2
-E|Eni|Pétrole et gaz|Rome, Italie|Italie|2
-STLA|Stellantis|Automobile : Peugeot, Fiat, Jeep|Hoofddorp, Pays-Bas|Pays-Bas|1
-PHG|Philips|Matériel médical|Amsterdam, Pays-Bas|Pays-Bas|1
-AD.AS|Ahold Delhaize|Supermarchés : Albert Heijn, Delhaize|Zaandam, Pays-Bas|Pays-Bas|3
-ADYEN.AS|Adyen|Paiement en ligne|Amsterdam, Pays-Bas|Pays-Bas|3
-ING|ING|Banque|Amsterdam, Pays-Bas|Pays-Bas|1
-SAN|Santander|Banque|Boadilla del Monte, Espagne|Espagne|1
-TEF.MC|Telefónica|Télécoms|Madrid, Espagne|Espagne|2
-NOK|Nokia|Réseaux télécoms|Espoo, Finlande|Finlande|1
-ERIC|Ericsson|Réseaux télécoms|Stockholm, Suède|Suède|2
-VOLV-A.ST|Volvo Group|Camions et engins de chantier|Göteborg, Suède|Suède|1
-VOLCAR-B.ST|Volvo Cars|Automobile|Göteborg, Suède|Suède|1
-ELUX-A.ST|Electrolux|Électroménager|Stockholm, Suède|Suède|2
-EMBRAC-B.ST|Embracer|Jeux vidéo|Karlstad, Suède|Suède|3
-PNDORA.CO|Pandora|Bijoux|Copenhague, Danemark|Danemark|1
-VWS.CO|Vestas|Éoliennes|Aarhus, Danemark|Danemark|3
-MAERSK-B.CO|Maersk|Transport maritime|Copenhague, Danemark|Danemark|2
-CFR.SW|Richemont|Luxe : Cartier, Van Cleef & Arpels|Bellevue, Suisse|Suisse|3
-UHR.SW|Swatch Group|Montres : Swatch, Omega, Tissot|Bienne, Suisse|Suisse|1
-UBS|UBS|Banque|Zurich, Suisse|Suisse|2
-RO.SW|Roche|Médicaments et diagnostics|Bâle, Suisse|Suisse|2
-KER.PA|Kering|Luxe : Gucci, Saint Laurent|Paris, France|France|2
-CS.PA|AXA|Assurance|Paris, France|France|1
-GLE.PA|Société Générale|Banque|Paris, France|France|1
-ACA.PA|Crédit Agricole|Banque|Montrouge, France|France|1
-EL.PA|EssilorLuxottica|Verres et lunettes : Ray-Ban|Paris, France|France|2
-SU.PA|Schneider Electric|Équipements électriques|Rueil-Malmaison, France|France|2
-SAF.PA|Safran|Moteurs d'avion|Paris, France|France|2
-HO.PA|Thales|Électronique et défense|Meudon, France|France|2
-AM.PA|Dassault Aviation|Avions Rafale et Falcon|Paris, France|France|2
-DSY.PA|Dassault Systèmes|Logiciels de conception 3D|Vélizy-Villacoublay, France|France|2
-DG.PA|Vinci|BTP, autoroutes et aéroports|Nanterre, France|France|1
-EN.PA|Bouygues|BTP, télécoms et TF1|Paris, France|France|1
-TFI.PA|TF1|Télévision|Boulogne-Billancourt, France|France|1
-MMT.PA|M6|Télévision|Neuilly-sur-Seine, France|France|1
-SGO.PA|Saint-Gobain|Matériaux de construction|Courbevoie, France|France|2
-ENGI.PA|Engie|Gaz et électricité|Courbevoie, France|France|1
-VIE.PA|Veolia|Eau et déchets|Aubervilliers, France|France|2
-ALO.PA|Alstom|Trains : TGV, métros|Saint-Ouen, France|France|1
-PUB.PA|Publicis|Publicité|Paris, France|France|2
-CAP.PA|Capgemini|Services informatiques|Paris, France|France|2
-AC.PA|Accor|Hôtels : Ibis, Novotel, Sofitel|Issy-les-Moulineaux, France|France|2
-ADP.PA|Groupe ADP|Aéroports de Paris|Tremblay-en-France, France|France|2
-SW.PA|Sodexo|Restauration collective|Issy-les-Moulineaux, France|France|2
-EDEN.PA|Edenred|Titres-restaurant|Issy-les-Moulineaux, France|France|2
-RCO.PA|Rémy Cointreau|Cognac et liqueurs|Cognac, France|France|2
-LPE.PA|Laurent-Perrier|Champagne|Tours-sur-Marne, France|France|2
-SK.PA|Groupe SEB|Électroménager : Tefal, Moulinex, Rowenta|Écully, France|France|2
-CO.PA|Casino|Distribution : Monoprix, Franprix|Saint-Étienne, France|France|1
-FNAC.PA|Fnac Darty|Magasins culture et électroménager|Ivry-sur-Seine, France|France|1
-MDM.PA|Maisons du Monde|Meubles et décoration|Vertou, France|France|2
-IPAR|Interparfums|Parfums sous licence|New York, États-Unis|États-Unis|3
-CDA.PA|Compagnie des Alpes|Stations de ski et Parc Astérix|Paris, France|France|2
-TRI.PA|Trigano|Camping-cars et caravanes|Paris, France|France|3
-BEN.PA|Beneteau|Bateaux de plaisance|Saint-Gilles-Croix-de-Vie, France|France|2
-DEEZR.PA|Deezer|Musique en streaming|Paris, France|France|1
-ATO.PA|Atos|Services informatiques|Bezons, France|France|2
-OVH.PA|OVHcloud|Hébergement et cloud|Roubaix, France|France|2
-BOL.PA|Bolloré|Holding : Vivendi, Canal+, UMG|Puteaux, France|France|2
-VIV.PA|Vivendi|Holding médias|Paris, France|France|1
-UMG.AS|Universal Music Group|Maison de disques|Hilversum, Pays-Bas|Pays-Bas|2
-OLG.PA|Olympique Lyonnais|Club de football|Décines-Charpieu, France|France|1
-PARRO.PA|Parrot|Drones|Paris, France|France|2
-NACON.PA|Nacon|Jeux vidéo et manettes|Lesquin, France|France|3
-HMC|Honda|Automobile et motos|Tokyo, Japon|Japon|1
-7201.T|Nissan|Automobile|Yokohama, Japon|Japon|1
-7269.T|Suzuki|Automobile et motos|Hamamatsu, Japon|Japon|1
-7261.T|Mazda|Automobile|Fuchu, Japon|Japon|1
-7272.T|Yamaha Motor|Motos et moteurs de bateau|Iwata, Japon|Japon|1
-7951.T|Yamaha|Instruments de musique|Hamamatsu, Japon|Japon|1
-6752.T|Panasonic|Électronique et batteries|Kadoma, Japon|Japon|1
-7751.T|Canon|Appareils photo et imprimantes|Tokyo, Japon|Japon|1
-NINOY|Nikon|Appareils photo et optique|Tokyo, Japon|Japon|1
-6952.T|Casio|Montres et calculatrices|Tokyo, Japon|Japon|1
-9983.T|Fast Retailing|Mode : Uniqlo|Yamaguchi, Japon|Japon|3
-9984.T|SoftBank|Télécoms et investissement technologique|Tokyo, Japon|Japon|2
-9697.T|Capcom|Jeux vidéo : Street Fighter, Resident Evil|Osaka, Japon|Japon|2
-9684.T|Square Enix|Jeux vidéo : Final Fantasy, Dragon Quest|Tokyo, Japon|Japon|2
-9766.T|Konami|Jeux vidéo : eFootball, Yu-Gi-Oh!|Tokyo, Japon|Japon|2
-7832.T|Bandai Namco|Jeux vidéo et jouets : Pac-Man, Gundam|Tokyo, Japon|Japon|2
-6460.T|Sega Sammy|Jeux vidéo : Sonic|Tokyo, Japon|Japon|2
-7936.T|Asics|Chaussures de sport|Kobe, Japon|Japon|2
-8136.T|Sanrio|Licences : Hello Kitty|Tokyo, Japon|Japon|3
-5108.T|Bridgestone|Pneumatiques|Tokyo, Japon|Japon|2
-4911.T|Shiseido|Cosmétiques|Tokyo, Japon|Japon|2
-7309.T|Shimano|Équipements de vélo et de pêche|Sakai, Japon|Japon|2
-4661.T|Oriental Land|Parc Tokyo Disney Resort|Urayasu, Japon|Japon|3
-005380.KS|Hyundai|Automobile|Séoul, Corée du Sud|Corée du Sud|1
-000270.KS|Kia|Automobile|Séoul, Corée du Sud|Corée du Sud|1
-066570.KS|LG Electronics|Téléviseurs et électroménager|Séoul, Corée du Sud|Corée du Sud|1
-352820.KS|Hybe|Label de K-pop : BTS|Séoul, Corée du Sud|Corée du Sud|3
-259960.KS|Krafton|Jeux vidéo : PUBG|Seongnam, Corée du Sud|Corée du Sud|3
-XIACF|Xiaomi|Smartphones et voitures électriques|Pékin, Chine|Chine|1
-002594.SZ|BYD|Voitures électriques et batteries|Shenzhen, Chine|Chine|1
-0992.HK|Lenovo|Ordinateurs|Hong Kong, Chine|Chine|1
-9992.HK|Pop Mart|Figurines à collectionner : Labubu|Pékin, Chine|Chine|3
-PDD|PDD Holdings|Commerce en ligne : Temu, Pinduoduo|Dublin, Irlande|Chine|3
-BIDU|Baidu|Moteur de recherche|Pékin, Chine|Chine|2
-NTES|NetEase|Jeux vidéo|Hangzhou, Chine|Chine|3
-BILI|Bilibili|Vidéo en ligne|Shanghai, Chine|Chine|3
-NIO|Nio|Voitures électriques|Shanghai, Chine|Chine|3
-XPEV|XPeng|Voitures électriques|Guangzhou, Chine|Chine|3
-600519.SS|Kweichow Moutai|Alcool baijiu|Renhuai, Chine|Chine|3
-2353.TW|Acer|Ordinateurs|New Taipei, Taïwan|Taïwan|1
-2357.TW|Asus|Ordinateurs et cartes mères|Taipei, Taïwan|Taïwan|1
-2498.TW|HTC|Smartphones et casques VR|Taoyuan, Taïwan|Taïwan|2
-2317.TW|Foxconn|Assemblage d'iPhone et d'électronique|New Taipei, Taïwan|Taïwan|2
-TMPV.NS|Tata Motors|Automobile : Jaguar, Land Rover|Mumbai, Inde|Inde|2
-BB|BlackBerry|Logiciels, ex-fabricant de smartphones|Waterloo, Canada|Canada|1
-GOOS|Canada Goose|Parkas de luxe|Toronto, Canada|Canada|2
-DOO|BRP|Motoneiges et jet-skis : Ski-Doo, Sea-Doo|Valcourt, Canada|Canada|3
-GIL|Gildan|T-shirts et sous-vêtements|Montréal, Canada|Canada|3
-PBR|Petrobras|Pétrole et gaz|Rio de Janeiro, Brésil|Brésil|3
-EMBJ|Embraer|Avions|São José dos Campos, Brésil|Brésil|2
-NU|Nubank|Banque en ligne|São Paulo, Brésil|Brésil|3
-GRAB|Grab|VTC et livraison|Singapour|Singapour|3
-SE|Sea|Jeux vidéo et commerce en ligne : Shopee|Singapour|Singapour|3
-WIX|Wix|Création de sites web|Tel Aviv, Israël|Israël|2
-TEVA|Teva|Médicaments génériques|Tel Aviv, Israël|Israël|3
-FVRR|Fiverr|Plateforme de freelances|Tel Aviv, Israël|Israël|3
-UPWK|Upwork|Plateforme de freelances|États-Unis|États-Unis|3
-CHGG|Chegg|Aide aux devoirs en ligne|Santa Clara, États-Unis|États-Unis|3
-COUR|Coursera|Cours en ligne|Mountain View, États-Unis|États-Unis|3
-REAL|The RealReal|Luxe d'occasion en ligne|San Francisco, États-Unis|États-Unis|3
-CHWY|Chewy|Animalerie en ligne|Plantation, États-Unis|États-Unis|3
-W|Wayfair|Meubles en ligne|Boston, États-Unis|États-Unis|3
-BIRD|Allbirds|Baskets en laine|San Francisco, États-Unis|États-Unis|3
-WRBY|Warby Parker|Lunettes|New York, États-Unis|États-Unis|3
-FIGS|Figs|Tenues médicales|Santa Monica, États-Unis|États-Unis|3
-SPCE|Virgin Galactic|Tourisme spatial|Tustin, États-Unis|États-Unis|2
-JBLU|JetBlue|Compagnie aérienne à bas coût|New York, États-Unis|États-Unis|3
-YELP|Yelp|Avis sur les commerces|San Francisco, États-Unis|États-Unis|2
-GDDY|GoDaddy|Noms de domaine et hébergement|Tempe, États-Unis|États-Unis|3
-NET|Cloudflare|Sécurité et accélération web|San Francisco, États-Unis|États-Unis|2
-TEAM|Atlassian|Logiciels : Jira, Trello|Sydney, Australie|Australie|3
-EVO.ST|Evolution|Jeux de casino en ligne|Stockholm, Suède|Suède|3
-XRX|Xerox|Imprimantes et photocopieurs|Norwalk, États-Unis|États-Unis|2
-KODK|Kodak|Pellicules et impression|Rochester, États-Unis|États-Unis|1
-NWL|Newell Brands|Stylos Parker, Rotring et biberons NUK|Atlanta, États-Unis|États-Unis|3
-CRCT|Cricut|Machines de découpe créative|South Jordan, États-Unis|États-Unis|3
-SAM|Boston Beer|Bières Samuel Adams|Boston, États-Unis|États-Unis|3
-OTLY|Oatly|Boissons à l'avoine|Malmö, Suède|Suède|2
-EOAN.DE|E.ON|Électricité et gaz|Essen, Allemagne|Allemagne|2
-DKNG|DraftKings|Paris sportifs|Boston, États-Unis|États-Unis|3
-7270.T|Subaru|Automobile|Tokyo, Japon|Japon|1
-7211.T|Mitsubishi Motors|Automobile|Tokyo, Japon|Japon|1
-7202.T|Isuzu|Camions et pick-up|Yokohama, Japon|Japon|3
-0175.HK|Geely|Automobile : Geely, Lynk & Co, Zeekr|Hangzhou, Chine|Chine|2
-601633.SS|Great Wall Motors|Automobile : Haval, Ora|Baoding, Chine|Chine|3
-600104.SS|SAIC Motor|Automobile : MG|Shanghai, Chine|Chine|3
-LI|Li Auto|Voitures électriques et hybrides|Pékin, Chine|Chine|3
-9863.HK|Leapmotor|Voitures électriques|Hangzhou, Chine|Chine|2
-9973.HK|Chery|Automobile : Omoda, Jaecoo|Wuhu, Chine|Chine|3
-601238.SS|GAC|Automobile : Aion, Trumpchi|Guangzhou, Chine|Chine|3
-000625.SZ|Changan|Automobile : Deepal, Avatr|Chongqing, Chine|Chine|3
-601127.SS|Seres|Voitures électriques : Aito|Chongqing, Chine|Chine|3
-PSNY|Polestar|Voitures électriques|Göteborg, Suède|Suède|2
-VFS|VinFast|Voitures électriques|Haiphong, Vietnam|Vietnam|3
-LOT|Lotus Technology|Voitures de sport électriques|Wuhan, Chine|Chine|2
-M&M.NS|Mahindra|Voitures, SUV et tracteurs|Mumbai, Inde|Inde|3
-MARUTI.NS|Maruti Suzuki|Automobile|New Delhi, Inde|Inde|3
-DTG.F|Daimler Truck|Camions et bus Mercedes-Benz|Leinfelden-Echterdingen, Allemagne|Allemagne|2
-8TRA.DE|Traton|Camions : MAN, Scania|Munich, Allemagne|Allemagne|3
-PCAR|Paccar|Camions : DAF, Kenworth, Peterbilt|Bellevue, États-Unis|États-Unis|3
-IVG.MI|Iveco|Camions, utilitaires et bus|Turin, Italie|Italie|2
-BAJAJ-AUTO.NS|Bajaj Auto|Motos et tricycles, avec KTM|Pune, Inde|Inde|3
-HEROMOTOCO.NS|Hero MotoCorp|Motos et scooters|New Delhi, Inde|Inde|3
-EICHERMOT.NS|Eicher Motors|Motos Royal Enfield et camions|Gurugram, Inde|Inde|3
-7012.T|Kawasaki|Motos, trains et équipements industriels|Kobe, Japon|Japon|1
-PII|Polaris|Quads et motoneiges|Medina, États-Unis|États-Unis|3
-LVWR|LiveWire|Motos électriques, filiale de Harley-Davidson|Milwaukee, États-Unis|États-Unis|3
-NIU|Niu|Scooters électriques|Pékin, Chine|Chine|3
-1585.HK|Yadea|Scooters et vélos électriques|Wuxi, Chine|Chine|3
-WGO|Winnebago|Camping-cars|Eden Prairie, États-Unis|États-Unis|3
-FR.PA|Valeo|Équipements automobiles : éclairage, essuie-glaces|Paris, France|France|2
-FRVIA.PA|Forvia|Équipements automobiles : Faurecia, Hella|Nanterre, France|France|3
-OPM.PA|OPmobility|Équipements automobiles, ex-Plastic Omnium|Levallois-Perret, France|France|3
-CON.DE|Continental|Pneumatiques|Hanovre, Allemagne|Allemagne|1
-SHA0.DE|Schaeffler|Roulements et pièces automobiles|Herzogenaurach, Allemagne|Allemagne|3
-6902.T|Denso|Équipements automobiles|Kariya, Japon|Japon|3
-5101.T|Yokohama Rubber|Pneumatiques|Hiratsuka, Japon|Japon|2
-161390.KS|Hankook|Pneumatiques|Seongnam, Corée du Sud|Corée du Sud|3
-012330.KS|Hyundai Mobis|Pièces et équipements automobiles|Séoul, Corée du Sud|Corée du Sud|3
-MGA|Magna|Équipements et assemblage automobiles|Aurora, Canada|Canada|3
-BRE.MI|Brembo|Freins|Bergame, Italie|Italie|2
-ALV|Autoliv|Airbags et ceintures de sécurité|Stockholm, Suède|Suède|3
-300750.SZ|CATL|Batteries de voitures électriques|Ningde, Chine|Chine|3
-MBLY|Mobileye|Aide à la conduite et conduite autonome|Jérusalem, Israël|Israël|3
-CVNA|Carvana|Vente en ligne de voitures d'occasion|Tempe, États-Unis|États-Unis|3
-KMX|CarMax|Vente de voitures d'occasion|Richmond, États-Unis|États-Unis|3
-AZO|AutoZone|Magasins de pièces automobiles|Memphis, États-Unis|États-Unis|3
-SIX2.F|Sixt|Location de voitures|Pullach, Allemagne|Allemagne|1
-AG1.F|Auto1|Vente de voitures d'occasion : Autohero|Berlin, Allemagne|Allemagne|3
+id|name|does|hq|country|stars|sector
+AAPL|Apple|Smartphones, ordinateurs et services|Cupertino, États-Unis|États-Unis|1|tech
+NVDA|NVIDIA|Processeurs graphiques et puces pour l'IA|Santa Clara, États-Unis|États-Unis|1|tech
+MSFT|Microsoft|Logiciels et cloud|Redmond, États-Unis|États-Unis|1|tech
+TSM|TSMC|Fabrication de puces électroniques|Hsinchu, Taïwan|Taïwan|1|tech
+2222.SR|Saudi Aramco|Pétrole et gaz|Dhahran, Arabie saoudite|Arabie saoudite|2|energie-industrie
+WMT|Walmart|Grande distribution|Bentonville, États-Unis|États-Unis|1|commerce
+LLY|Eli Lilly|Médicaments|Indianapolis, États-Unis|États-Unis|2|sante-beaute
+V|Visa|Réseau de paiement|San Francisco, États-Unis|États-Unis|1|banque-assurance
+005930.KS|Samsung Electronics|Électronique et mémoires|Suwon, Corée du Sud|Corée du Sud|1|tech
+MC.PA|LVMH|Luxe : mode, vins, parfums, joaillerie|Paris, France|France|1|luxe-mode
+RMS.PA|Hermès|Maroquinerie et mode de luxe|Paris, France|France|1|luxe-mode
+OR.PA|L'Oréal|Cosmétiques|Clichy, France|France|1|sante-beaute
+TTE|TotalEnergies|Pétrole, gaz et électricité|Courbevoie, France|France|1|energie-industrie
+SNY|Sanofi|Médicaments et vaccins|Paris, France|France|1|sante-beaute
+AIR.PA|Airbus|Avions, hélicoptères et défense|Toulouse, France (siège social à Leyde, Pays-Bas)|France|1|aeronautique
+AI.PA|Air Liquide|Gaz industriels et médicaux|Paris, France|France|1|energie-industrie
+BNP.PA|BNP Paribas|Banque|Paris, France|France|1|banque-assurance
+CA.PA|Carrefour|Grande distribution|Massy, France|France|1|commerce
+RNO.PA|Renault|Automobile|Boulogne-Billancourt, France|France|1|automobile
+AF.PA|Air France-KLM|Transport aérien|Paris, France|France|1|transport-voyage
+UBI.PA|Ubisoft|Jeux vidéo|Saint-Mandé, France|France|1|jeux-video
+BN.PA|Danone|Produits laitiers et eaux|Paris, France|France|1|alimentation
+RI.PA|Pernod Ricard|Vins et spiritueux|Paris, France|France|2|alimentation
+ML.PA|Michelin|Pneumatiques|Clermont-Ferrand, France|France|1|automobile
+ORA.PA|Orange|Télécoms|Issy-les-Moulineaux, France|France|1|tech
+BB.PA|BIC|Stylos, briquets et rasoirs|Clichy, France|France|1|commerce
+ASML|ASML|Machines de lithographie pour puces|Veldhoven, Pays-Bas|Pays-Bas|1|tech
+SAP|SAP|Logiciels d'entreprise|Walldorf, Allemagne|Allemagne|2|tech
+NESN.SW|Nestlé|Agroalimentaire|Vevey, Suisse|Suisse|1|alimentation
+NVO|Novo Nordisk|Traitements du diabète et de l'obésité|Bagsværd, Danemark|Danemark|2|sante-beaute
+TM|Toyota|Automobile|Toyota, Japon|Japon|1|automobile
+7974.T|Nintendo|Consoles et jeux vidéo|Kyoto, Japon|Japon|1|jeux-video
+SONY|Sony|Électronique, jeux, musique et cinéma|Tokyo, Japon|Japon|1|tech
+RACE|Ferrari|Voitures de sport|Maranello, Italie|Italie|1|automobile
+VOW3.DE|Volkswagen|Automobile|Wolfsburg, Allemagne|Allemagne|1|automobile
+BMW.DE|BMW|Automobile et motos|Munich, Allemagne|Allemagne|1|automobile
+ADS.DE|Adidas|Articles de sport|Herzogenaurach, Allemagne|Allemagne|1|luxe-mode
+PUM.DE|Puma|Articles de sport|Herzogenaurach, Allemagne|Allemagne|1|luxe-mode
+ITX.MC|Inditex|Mode : Zara, Massimo Dutti, Bershka|Arteixo, Espagne|Espagne|2|luxe-mode
+HM-B.ST|H&M|Mode|Stockholm, Suède|Suède|1|luxe-mode
+SPOT|Spotify|Musique et podcasts en streaming|Stockholm, Suède|Suède|1|medias-loisirs
+KO|Coca-Cola|Boissons|Atlanta, États-Unis|États-Unis|1|alimentation
+MCD|McDonald's|Restauration rapide|Chicago, États-Unis|États-Unis|1|restauration
+NKE|Nike|Articles de sport|Beaverton, États-Unis|États-Unis|1|luxe-mode
+SBUX|Starbucks|Cafés|Seattle, États-Unis|États-Unis|1|restauration
+NFLX|Netflix|Vidéo en streaming|Los Gatos, États-Unis|États-Unis|1|medias-loisirs
+DIS|Walt Disney|Cinéma, streaming et parcs|Burbank, États-Unis|États-Unis|1|medias-loisirs
+ABNB|Airbnb|Location de logements entre particuliers|San Francisco, États-Unis|États-Unis|1|transport-voyage
+UBER|Uber|VTC et livraison|San Francisco, États-Unis|États-Unis|1|transport-voyage
+F|Ford|Automobile|Dearborn, États-Unis|États-Unis|1|automobile
+RDDT|Reddit|Forums et communautés en ligne|San Francisco, États-Unis|États-Unis|1|tech
+PINS|Pinterest|Partage d'images et d'idées|San Francisco, États-Unis|États-Unis|1|tech
+DUOL|Duolingo|Apprentissage des langues|Pittsburgh, États-Unis|États-Unis|1|tech
+PTON|Peloton|Vélos connectés et cours de sport|New York, États-Unis|États-Unis|2|medias-loisirs
+GPRO|GoPro|Caméras d'action|San Mateo, États-Unis|États-Unis|1|tech
+CROX|Crocs|Chaussures|Broomfield, États-Unis|États-Unis|1|luxe-mode
+HAS|Hasbro|Jouets et jeux : Monopoly, Magic|Rhode Island, États-Unis|États-Unis|1|medias-loisirs
+MAT|Mattel|Jouets : Barbie, Hot Wheels|El Segundo, États-Unis|États-Unis|1|medias-loisirs
+HSY|Hershey|Chocolat et confiserie|Hershey, États-Unis|États-Unis|2|alimentation
+TCEHY|Tencent|Jeux vidéo et messagerie WeChat|Shenzhen, Chine|Chine|2|jeux-video
+BABA|Alibaba|Commerce en ligne et cloud|Hangzhou, Chine|Chine|1|commerce
+MELI|MercadoLibre|Commerce en ligne et paiement|Montevideo, Uruguay|Argentine|3|commerce
+RYAAY|Ryanair|Compagnie aérienne à bas coût|Dublin, Irlande|Irlande|1|transport-voyage
+SHOP|Shopify|Boutiques en ligne pour commerçants|Ottawa, Canada|Canada|1|tech
+YETI|YETI|Glacières et gourdes|Austin, États-Unis|États-Unis|3|commerce
+ETSY|Etsy|Vente en ligne d'objets faits main|New York, États-Unis|États-Unis|1|commerce
+DPZ|Domino's Pizza|Pizzas livrées|Ann Arbor, États-Unis|États-Unis|1|restauration
+TRIP|Tripadvisor|Avis et réservations de voyage|Needham, États-Unis|États-Unis|1|transport-voyage
+GOOG|Alphabet (Google)|Moteur de recherche, publicité et cloud|Mountain View, États-Unis|États-Unis|1|tech
+AMZN|Amazon|Commerce en ligne et cloud|Seattle, États-Unis|États-Unis|1|tech
+META|Meta|Réseaux sociaux : Facebook, Instagram, WhatsApp|Menlo Park, États-Unis|États-Unis|1|tech
+TSLA|Tesla|Voitures électriques|Austin, États-Unis|États-Unis|1|automobile
+SPCX|SpaceX|Fusées et internet par satellite|Starbase, États-Unis|États-Unis|1|aeronautique
+BRK-B|Berkshire Hathaway|Holding d'investissement de Warren Buffett|Omaha, États-Unis|États-Unis|2|banque-assurance
+JPM|JPMorgan Chase|Banque|New York, États-Unis|États-Unis|1|banque-assurance
+MA|Mastercard|Réseau de paiement|Purchase, États-Unis|États-Unis|1|banque-assurance
+AXP|American Express|Cartes de paiement|New York, États-Unis|États-Unis|1|banque-assurance
+PYPL|PayPal|Paiement en ligne|San José, États-Unis|États-Unis|1|banque-assurance
+GS|Goldman Sachs|Banque d'affaires|New York, États-Unis|États-Unis|2|banque-assurance
+COIN|Coinbase|Plateforme de cryptomonnaies|États-Unis|États-Unis|2|banque-assurance
+HOOD|Robinhood|Courtage en ligne|Menlo Park, États-Unis|États-Unis|3|banque-assurance
+AMD|AMD|Processeurs et cartes graphiques|Santa Clara, États-Unis|États-Unis|1|tech
+INTC|Intel|Processeurs|Santa Clara, États-Unis|États-Unis|1|tech
+QCOM|Qualcomm|Puces pour smartphones|San Diego, États-Unis|États-Unis|2|tech
+IBM|IBM|Informatique et services aux entreprises|Armonk, États-Unis|États-Unis|1|tech
+ORCL|Oracle|Bases de données et cloud|Austin, États-Unis|États-Unis|1|tech
+CRM|Salesforce|Logiciels de relation client|San Francisco, États-Unis|États-Unis|2|tech
+ADBE|Adobe|Logiciels de création : Photoshop, Acrobat|San José, États-Unis|États-Unis|1|tech
+CSCO|Cisco|Équipements réseau|San José, États-Unis|États-Unis|1|tech
+HPQ|HP|Ordinateurs et imprimantes|Palo Alto, États-Unis|États-Unis|1|tech
+DELL|Dell|Ordinateurs et serveurs|Round Rock, États-Unis|États-Unis|1|tech
+PLTR|Palantir|Logiciels d'analyse de données|États-Unis|États-Unis|2|tech
+ZM|Zoom|Visioconférence|San José, États-Unis|États-Unis|1|tech
+DBX|Dropbox|Stockage de fichiers en ligne|San Francisco, États-Unis|États-Unis|2|tech
+FIG|Figma|Logiciel de design en ligne|San Francisco, États-Unis|États-Unis|2|tech
+SNAP|Snap|Messagerie Snapchat|Santa Monica, États-Unis|États-Unis|1|tech
+MTCH|Match Group|Sites de rencontres : Tinder, Hinge|Dallas, États-Unis|États-Unis|3|tech
+BMBL|Bumble|Application de rencontres|Austin, États-Unis|États-Unis|2|tech
+GRND|Grindr|Application de rencontres|West Hollywood, États-Unis|États-Unis|2|tech
+EBAY|eBay|Enchères et vente en ligne|San José, États-Unis|États-Unis|1|commerce
+BKNG|Booking Holdings|Réservation de voyages : Booking.com, Kayak|Norwalk, États-Unis|États-Unis|1|transport-voyage
+EXPE|Expedia|Réservation de voyages|Seattle, États-Unis|États-Unis|2|transport-voyage
+LYFT|Lyft|VTC|San Francisco, États-Unis|États-Unis|2|transport-voyage
+DASH|DoorDash|Livraison de repas|San Francisco, États-Unis|États-Unis|3|restauration
+RBLX|Roblox|Plateforme de jeux vidéo|San Mateo, États-Unis|États-Unis|1|jeux-video
+TTWO|Take-Two Interactive|Jeux vidéo : GTA, NBA 2K|New York, États-Unis|États-Unis|1|jeux-video
+GME|GameStop|Magasins de jeux vidéo|Grapevine, États-Unis|États-Unis|2|jeux-video
+U|Unity|Moteur de jeux vidéo|San Francisco, États-Unis|États-Unis|2|jeux-video
+CMCSA|Comcast|Câble, NBCUniversal et parcs Universal|Philadelphie, États-Unis|États-Unis|3|medias-loisirs
+NYT|The New York Times|Presse|New York, États-Unis|États-Unis|2|medias-loisirs
+WMG|Warner Music Group|Maison de disques|New York, États-Unis|États-Unis|1|medias-loisirs
+LYV|Live Nation|Concerts et billetterie Ticketmaster|Beverly Hills, États-Unis|États-Unis|3|medias-loisirs
+AMC|AMC Entertainment|Salles de cinéma|Leawood, États-Unis|États-Unis|3|medias-loisirs
+IMAX|IMAX|Salles et caméras grand format|Mississauga, Canada|Canada|2|medias-loisirs
+SIRI|Sirius XM|Radio par satellite|New York, États-Unis|États-Unis|3|medias-loisirs
+SONO|Sonos|Enceintes connectées|Santa Barbara, États-Unis|États-Unis|2|tech
+GRMN|Garmin|Montres connectées et GPS|Schaffhouse, Suisse|Suisse|2|tech
+LOGI|Logitech|Souris, claviers et webcams|Lausanne, Suisse|Suisse|1|tech
+CRSR|Corsair|Matériel pour joueurs|Milpitas, États-Unis|États-Unis|3|jeux-video
+T|AT&T|Télécoms|Dallas, États-Unis|États-Unis|2|tech
+VZ|Verizon|Télécoms|New York, États-Unis|États-Unis|3|tech
+PEP|PepsiCo|Boissons et snacks : Pepsi, Lay's|Purchase, États-Unis|États-Unis|1|alimentation
+MNST|Monster Beverage|Boissons énergisantes|Corona, États-Unis|États-Unis|1|alimentation
+CELH|Celsius|Boissons énergisantes|Boca Raton, États-Unis|États-Unis|3|alimentation
+KHC|Kraft Heinz|Agroalimentaire : ketchup, fromages|Chicago, États-Unis|États-Unis|2|alimentation
+MDLZ|Mondelez|Biscuits et chocolat : Oreo, Milka, Toblerone|Chicago, États-Unis|États-Unis|3|alimentation
+GIS|General Mills|Céréales et Häagen-Dazs|Minneapolis, États-Unis|États-Unis|3|alimentation
+CPB|Campbell's|Soupes et biscuits|Camden, États-Unis|États-Unis|2|alimentation
+BYND|Beyond Meat|Viande végétale|El Segundo, États-Unis|États-Unis|3|alimentation
+TR|Tootsie Roll|Confiserie|Chicago, États-Unis|États-Unis|3|alimentation
+YUM|Yum! Brands|Restauration rapide : KFC, Pizza Hut, Taco Bell|Louisville, États-Unis|États-Unis|2|restauration
+QSR|Restaurant Brands|Restauration rapide : Burger King, Popeyes|Toronto, Canada|Canada|3|restauration
+CMG|Chipotle|Restauration mexicaine|Newport Beach, États-Unis|États-Unis|3|restauration
+WEN|Wendy's|Restauration rapide|Dublin (Ohio), États-Unis|États-Unis|3|restauration
+PZZA|Papa Johns|Pizzas livrées|Atlanta, États-Unis|États-Unis|3|restauration
+SHAK|Shake Shack|Burgers|New York, États-Unis|États-Unis|3|restauration
+DNUT|Krispy Kreme|Donuts|Charlotte, États-Unis|États-Unis|2|restauration
+CAVA|Cava|Restauration méditerranéenne|Washington, États-Unis|États-Unis|3|restauration
+COST|Costco|Magasins-entrepôts|Issaquah, États-Unis|États-Unis|2|commerce
+TGT|Target|Grande distribution|Minneapolis, États-Unis|États-Unis|3|commerce
+HD|Home Depot|Bricolage|Atlanta, États-Unis|États-Unis|3|commerce
+BBY|Best Buy|Magasins d'électronique|Richfield, États-Unis|États-Unis|3|commerce
+M|Macy's|Grands magasins|New York, États-Unis|États-Unis|3|commerce
+GAP|Gap|Mode|San Francisco, États-Unis|États-Unis|2|luxe-mode
+ANF|Abercrombie & Fitch|Mode, avec Hollister|New Albany, États-Unis|États-Unis|2|luxe-mode
+AEO|American Eagle|Mode|Pittsburgh, États-Unis|États-Unis|3|luxe-mode
+VSXY|Victoria's Secret|Lingerie|Reynoldsburg, États-Unis|États-Unis|1|luxe-mode
+LEVI|Levi's|Jeans|San Francisco, États-Unis|États-Unis|1|luxe-mode
+RL|Ralph Lauren|Mode|New York, États-Unis|États-Unis|1|luxe-mode
+PVH|PVH|Mode : Calvin Klein, Tommy Hilfiger|New York, États-Unis|États-Unis|3|luxe-mode
+TPR|Tapestry|Maroquinerie : Coach, Kate Spade|New York, États-Unis|États-Unis|3|luxe-mode
+CPRI|Capri Holdings|Mode : Michael Kors, Jimmy Choo|New York, États-Unis|États-Unis|3|luxe-mode
+VFC|VF Corporation|Vêtements : The North Face, Vans, Timberland|Denver, États-Unis|États-Unis|3|luxe-mode
+COLM|Columbia|Vêtements de plein air|Portland, États-Unis|États-Unis|2|luxe-mode
+UA|Under Armour|Vêtements de sport|Baltimore, États-Unis|États-Unis|2|luxe-mode
+LULU|Lululemon|Vêtements de yoga et de sport|Vancouver, Canada|Canada|2|luxe-mode
+DECK|Deckers|Chaussures : UGG, Hoka|Goleta, États-Unis|États-Unis|3|luxe-mode
+BIRK|Birkenstock|Sandales|Linz am Rhein, Allemagne|Allemagne|1|luxe-mode
+ONON|On|Chaussures de course|Zurich, Suisse|Suisse|3|luxe-mode
+FOSL|Fossil|Montres et accessoires|Richardson, États-Unis|États-Unis|2|luxe-mode
+EL|Estée Lauder|Cosmétiques|New York, États-Unis|États-Unis|2|sante-beaute
+PG|Procter & Gamble|Hygiène et entretien : Pampers, Gillette, Ariel|Cincinnati, États-Unis|États-Unis|2|commerce
+CL|Colgate-Palmolive|Dentifrice et savons|New York, États-Unis|États-Unis|2|commerce
+JNJ|Johnson & Johnson|Médicaments et matériel médical|New Brunswick, États-Unis|États-Unis|2|sante-beaute
+PFE|Pfizer|Médicaments et vaccins|New York, États-Unis|États-Unis|1|sante-beaute
+MRNA|Moderna|Vaccins à ARN messager|Cambridge, États-Unis|États-Unis|2|sante-beaute
+GM|General Motors|Automobile : Chevrolet, Cadillac|Détroit, États-Unis|États-Unis|2|automobile
+RIVN|Rivian|Pick-up et SUV électriques|Irvine, États-Unis|États-Unis|3|automobile
+LCID|Lucid|Berlines électriques|Newark (Californie), États-Unis|États-Unis|3|automobile
+HOG|Harley-Davidson|Motos|Milwaukee, États-Unis|États-Unis|1|automobile
+GT|Goodyear|Pneumatiques|Akron, États-Unis|États-Unis|1|automobile
+HTZ|Hertz|Location de voitures|Estero, États-Unis|États-Unis|1|automobile
+CAR|Avis Budget|Location de voitures|Parsippany, États-Unis|États-Unis|2|automobile
+BA|Boeing|Avions et défense|Arlington, États-Unis|États-Unis|1|aeronautique
+LMT|Lockheed Martin|Défense : avions F-35, missiles|Bethesda, États-Unis|États-Unis|1|aeronautique
+CAT|Caterpillar|Engins de chantier|Irving, États-Unis|États-Unis|2|energie-industrie
+DE|John Deere|Tracteurs et machines agricoles|Moline, États-Unis|États-Unis|2|energie-industrie
+MMM|3M|Adhésifs et abrasifs : Post-it, Scotch|Saint Paul, États-Unis|États-Unis|3|energie-industrie
+FDX|FedEx|Livraison de colis|Memphis, États-Unis|États-Unis|1|transport-voyage
+UPS|UPS|Livraison de colis|Atlanta, États-Unis|États-Unis|1|transport-voyage
+DAL|Delta Air Lines|Compagnie aérienne|Atlanta, États-Unis|États-Unis|2|transport-voyage
+AAL|American Airlines|Compagnie aérienne|Fort Worth, États-Unis|États-Unis|1|transport-voyage
+XOM|ExxonMobil|Pétrole et gaz|Spring, États-Unis|États-Unis|2|energie-industrie
+CVX|Chevron|Pétrole et gaz|Houston, États-Unis|États-Unis|2|energie-industrie
+MAR|Marriott|Hôtels|Bethesda, États-Unis|États-Unis|2|transport-voyage
+HLT|Hilton|Hôtels|McLean, États-Unis|États-Unis|1|transport-voyage
+CCL|Carnival|Croisières, avec Costa|Miami, États-Unis|États-Unis|3|transport-voyage
+FUN|Six Flags|Parcs d'attractions|Charlotte, États-Unis|États-Unis|3|medias-loisirs
+PLNT|Planet Fitness|Salles de sport|Hampton, États-Unis|États-Unis|3|medias-loisirs
+WHR|Whirlpool|Électroménager|Benton Harbor, États-Unis|États-Unis|2|commerce
+SN|SharkNinja|Petit électroménager : Ninja, Shark|Needham, États-Unis|États-Unis|3|commerce
+HLF|Herbalife|Compléments alimentaires|Los Angeles, États-Unis|États-Unis|3|sante-beaute
+FNKO|Funko|Figurines Pop!|Everett, États-Unis|États-Unis|2|medias-loisirs
+MANU|Manchester United|Club de football|Manchester, Royaume-Uni|Royaume-Uni|1|football
+TKO|TKO Group|Sports de combat : UFC, WWE|New York, États-Unis|États-Unis|3|medias-loisirs
+BUD|AB InBev|Bières : Budweiser, Corona, Stella Artois|Louvain, Belgique|Belgique|3|alimentation
+HEIA.AS|Heineken|Bières|Amsterdam, Pays-Bas|Pays-Bas|1|alimentation
+CARL-B.CO|Carlsberg|Bières, avec 1664|Copenhague, Danemark|Danemark|2|alimentation
+DEO|Diageo|Spiritueux : Johnnie Walker, Smirnoff, Guinness|Londres, Royaume-Uni|Royaume-Uni|3|alimentation
+CPR.MI|Campari|Spiritueux : Campari, Aperol|Sesto San Giovanni, Italie|Italie|1|alimentation
+PM|Philip Morris International|Tabac : Marlboro hors États-Unis|Stamford, États-Unis|États-Unis|2|commerce
+UL|Unilever|Hygiène et alimentation : Dove, Axe, Knorr|Londres, Royaume-Uni|Royaume-Uni|2|commerce
+SHEL|Shell|Pétrole et gaz|Londres, Royaume-Uni|Royaume-Uni|1|energie-industrie
+BP|BP|Pétrole et gaz|Londres, Royaume-Uni|Royaume-Uni|1|energie-industrie
+HSBC|HSBC|Banque|Londres, Royaume-Uni|Royaume-Uni|1|banque-assurance
+VOD|Vodafone|Télécoms|Newbury, Royaume-Uni|Royaume-Uni|1|tech
+AZN|AstraZeneca|Médicaments et vaccins|Cambridge, Royaume-Uni|Royaume-Uni|1|sante-beaute
+BRBY.L|Burberry|Mode de luxe|Londres, Royaume-Uni|Royaume-Uni|2|luxe-mode
+RR.L|Rolls-Royce|Moteurs d'avion|Londres, Royaume-Uni|Royaume-Uni|1|aeronautique
+AML.L|Aston Martin|Voitures de sport|Gaydon, Royaume-Uni|Royaume-Uni|1|automobile
+EZJ.L|easyJet|Compagnie aérienne à bas coût|Luton, Royaume-Uni|Royaume-Uni|1|transport-voyage
+TSCO.L|Tesco|Grande distribution|Welwyn Garden City, Royaume-Uni|Royaume-Uni|2|commerce
+MKS.L|Marks & Spencer|Grands magasins et alimentation|Londres, Royaume-Uni|Royaume-Uni|2|commerce
+JD.L|JD Sports|Magasins de sport|Bury, Royaume-Uni|Royaume-Uni|2|luxe-mode
+GAW.L|Games Workshop|Figurines Warhammer|Nottingham, Royaume-Uni|Royaume-Uni|2|medias-loisirs
+KGF.L|Kingfisher|Bricolage : Castorama, Brico Dépôt|Londres, Royaume-Uni|Royaume-Uni|3|commerce
+MBG.DE|Mercedes-Benz|Automobile|Stuttgart, Allemagne|Allemagne|1|automobile
+P911.DE|Porsche|Voitures de sport|Stuttgart, Allemagne|Allemagne|1|automobile
+SIE.DE|Siemens|Équipements industriels|Munich, Allemagne|Allemagne|1|energie-industrie
+ALV.DE|Allianz|Assurance|Munich, Allemagne|Allemagne|1|banque-assurance
+BAYN.DE|Bayer|Pharmacie et agrochimie|Leverkusen, Allemagne|Allemagne|2|sante-beaute
+DTE.DE|Deutsche Telekom|Télécoms|Bonn, Allemagne|Allemagne|2|tech
+DHL.DE|DHL Group|Livraison et logistique|Bonn, Allemagne|Allemagne|1|transport-voyage
+LHA.DE|Lufthansa|Compagnie aérienne|Cologne, Allemagne|Allemagne|1|transport-voyage
+BOSS.DE|Hugo Boss|Mode|Metzingen, Allemagne|Allemagne|1|luxe-mode
+BEI.DE|Beiersdorf|Cosmétiques : Nivea|Hambourg, Allemagne|Allemagne|3|sante-beaute
+HEN3.DE|Henkel|Lessives et colles : Schwarzkopf, Loctite|Düsseldorf, Allemagne|Allemagne|2|commerce
+ZAL.DE|Zalando|Mode en ligne|Berlin, Allemagne|Allemagne|1|luxe-mode
+HFG.DE|HelloFresh|Repas à cuisiner livrés|Berlin, Allemagne|Allemagne|1|restauration
+DHER.F|Delivery Hero|Livraison de repas|Berlin, Allemagne|Allemagne|3|restauration
+TMV.DE|TeamViewer|Logiciel de prise en main à distance|Göppingen, Allemagne|Allemagne|1|tech
+BVB.F|Borussia Dortmund|Club de football|Dortmund, Allemagne|Allemagne|2|football
+JUVE.MI|Juventus|Club de football|Turin, Italie|Italie|1|football
+1913.HK|Prada|Mode de luxe|Milan, Italie|Italie|1|luxe-mode
+MONC.MI|Moncler|Doudounes de luxe|Milan, Italie|Italie|2|luxe-mode
+PIRC.MI|Pirelli|Pneumatiques|Milan, Italie|Italie|1|automobile
+PIA.MI|Piaggio|Scooters : Vespa|Pontedera, Italie|Italie|2|automobile
+E|Eni|Pétrole et gaz|Rome, Italie|Italie|2|energie-industrie
+STLA|Stellantis|Automobile : Peugeot, Fiat, Jeep|Hoofddorp, Pays-Bas|Pays-Bas|1|automobile
+PHG|Philips|Matériel médical|Amsterdam, Pays-Bas|Pays-Bas|1|sante-beaute
+AD.AS|Ahold Delhaize|Supermarchés : Albert Heijn, Delhaize|Zaandam, Pays-Bas|Pays-Bas|3|commerce
+ADYEN.AS|Adyen|Paiement en ligne|Amsterdam, Pays-Bas|Pays-Bas|3|banque-assurance
+ING|ING|Banque|Amsterdam, Pays-Bas|Pays-Bas|1|banque-assurance
+SAN|Santander|Banque|Boadilla del Monte, Espagne|Espagne|1|banque-assurance
+TEF.MC|Telefónica|Télécoms|Madrid, Espagne|Espagne|2|tech
+NOK|Nokia|Réseaux télécoms|Espoo, Finlande|Finlande|1|tech
+ERIC|Ericsson|Réseaux télécoms|Stockholm, Suède|Suède|2|tech
+VOLV-A.ST|Volvo Group|Camions et engins de chantier|Göteborg, Suède|Suède|1|automobile
+VOLCAR-B.ST|Volvo Cars|Automobile|Göteborg, Suède|Suède|1|automobile
+ELUX-A.ST|Electrolux|Électroménager|Stockholm, Suède|Suède|2|commerce
+EMBRAC-B.ST|Embracer|Jeux vidéo|Karlstad, Suède|Suède|3|jeux-video
+PNDORA.CO|Pandora|Bijoux|Copenhague, Danemark|Danemark|1|luxe-mode
+VWS.CO|Vestas|Éoliennes|Aarhus, Danemark|Danemark|3|energie-industrie
+MAERSK-B.CO|Maersk|Transport maritime|Copenhague, Danemark|Danemark|2|transport-voyage
+CFR.SW|Richemont|Luxe : Cartier, Van Cleef & Arpels|Bellevue, Suisse|Suisse|3|luxe-mode
+UHR.SW|Swatch Group|Montres : Swatch, Omega, Tissot|Bienne, Suisse|Suisse|1|luxe-mode
+UBS|UBS|Banque|Zurich, Suisse|Suisse|2|banque-assurance
+RO.SW|Roche|Médicaments et diagnostics|Bâle, Suisse|Suisse|2|sante-beaute
+KER.PA|Kering|Luxe : Gucci, Saint Laurent|Paris, France|France|2|luxe-mode
+CS.PA|AXA|Assurance|Paris, France|France|1|banque-assurance
+GLE.PA|Société Générale|Banque|Paris, France|France|1|banque-assurance
+ACA.PA|Crédit Agricole|Banque|Montrouge, France|France|1|banque-assurance
+EL.PA|EssilorLuxottica|Verres et lunettes : Ray-Ban|Paris, France|France|2|sante-beaute
+SU.PA|Schneider Electric|Équipements électriques|Rueil-Malmaison, France|France|2|energie-industrie
+SAF.PA|Safran|Moteurs d'avion|Paris, France|France|1|aeronautique
+HO.PA|Thales|Électronique et défense|Meudon, France|France|1|aeronautique
+AM.PA|Dassault Aviation|Avions Rafale et Falcon|Paris, France|France|1|aeronautique
+DSY.PA|Dassault Systèmes|Logiciels de conception 3D|Vélizy-Villacoublay, France|France|1|tech
+DG.PA|Vinci|BTP, autoroutes et aéroports|Nanterre, France|France|1|energie-industrie
+EN.PA|Bouygues|BTP, télécoms et TF1|Paris, France|France|1|energie-industrie
+TFI.PA|TF1|Télévision|Boulogne-Billancourt, France|France|1|medias-loisirs
+MMT.PA|M6|Télévision|Neuilly-sur-Seine, France|France|1|medias-loisirs
+SGO.PA|Saint-Gobain|Matériaux de construction|Courbevoie, France|France|2|energie-industrie
+ENGI.PA|Engie|Gaz et électricité|Courbevoie, France|France|1|energie-industrie
+VIE.PA|Veolia|Eau et déchets|Aubervilliers, France|France|1|energie-industrie
+ALO.PA|Alstom|Trains : TGV, métros|Saint-Ouen, France|France|1|energie-industrie
+PUB.PA|Publicis|Publicité|Paris, France|France|2|medias-loisirs
+CAP.PA|Capgemini|Services informatiques|Paris, France|France|1|tech
+AC.PA|Accor|Hôtels : Ibis, Novotel, Sofitel|Issy-les-Moulineaux, France|France|1|transport-voyage
+ADP.PA|Groupe ADP|Aéroports de Paris|Tremblay-en-France, France|France|1|transport-voyage
+SW.PA|Sodexo|Restauration collective|Issy-les-Moulineaux, France|France|2|restauration
+EDEN.PA|Edenred|Titres-restaurant|Issy-les-Moulineaux, France|France|1|banque-assurance
+RCO.PA|Rémy Cointreau|Cognac et liqueurs|Cognac, France|France|2|alimentation
+LPE.PA|Laurent-Perrier|Champagne|Tours-sur-Marne, France|France|2|alimentation
+SK.PA|Groupe SEB|Électroménager : Tefal, Moulinex, Rowenta|Écully, France|France|2|commerce
+CO.PA|Casino|Distribution : Monoprix, Franprix|Saint-Étienne, France|France|1|commerce
+FNAC.PA|Fnac Darty|Magasins culture et électroménager|Ivry-sur-Seine, France|France|1|commerce
+MDM.PA|Maisons du Monde|Meubles et décoration|Vertou, France|France|2|commerce
+IPAR|Interparfums|Parfums sous licence|New York, États-Unis|États-Unis|3|sante-beaute
+CDA.PA|Compagnie des Alpes|Stations de ski et Parc Astérix|Paris, France|France|2|medias-loisirs
+TRI.PA|Trigano|Camping-cars et caravanes|Paris, France|France|3|automobile
+BEN.PA|Beneteau|Bateaux de plaisance|Saint-Gilles-Croix-de-Vie, France|France|2|medias-loisirs
+DEEZR.PA|Deezer|Musique en streaming|Paris, France|France|1|medias-loisirs
+ATO.PA|Atos|Services informatiques|Bezons, France|France|1|tech
+OVH.PA|OVHcloud|Hébergement et cloud|Roubaix, France|France|2|tech
+BOL.PA|Bolloré|Holding : Vivendi, Canal+, UMG|Puteaux, France|France|1|medias-loisirs
+VIV.PA|Vivendi|Holding médias|Paris, France|France|1|medias-loisirs
+UMG.AS|Universal Music Group|Maison de disques|Hilversum, Pays-Bas|Pays-Bas|1|medias-loisirs
+OLG.PA|Olympique Lyonnais|Club de football|Décines-Charpieu, France|France|1|football
+PARRO.PA|Parrot|Drones|Paris, France|France|2|aeronautique
+NACON.PA|Nacon|Jeux vidéo et manettes|Lesquin, France|France|3|jeux-video
+HMC|Honda|Automobile et motos|Tokyo, Japon|Japon|1|automobile
+7201.T|Nissan|Automobile|Yokohama, Japon|Japon|1|automobile
+7269.T|Suzuki|Automobile et motos|Hamamatsu, Japon|Japon|1|automobile
+7261.T|Mazda|Automobile|Fuchu, Japon|Japon|1|automobile
+7272.T|Yamaha Motor|Motos et moteurs de bateau|Iwata, Japon|Japon|1|automobile
+7951.T|Yamaha|Instruments de musique|Hamamatsu, Japon|Japon|1|medias-loisirs
+6752.T|Panasonic|Électronique et batteries|Kadoma, Japon|Japon|1|tech
+7751.T|Canon|Appareils photo et imprimantes|Tokyo, Japon|Japon|1|tech
+NINOY|Nikon|Appareils photo et optique|Tokyo, Japon|Japon|1|tech
+6952.T|Casio|Montres et calculatrices|Tokyo, Japon|Japon|1|tech
+9983.T|Fast Retailing|Mode : Uniqlo|Yamaguchi, Japon|Japon|3|luxe-mode
+9984.T|SoftBank|Télécoms et investissement technologique|Tokyo, Japon|Japon|2|tech
+9697.T|Capcom|Jeux vidéo : Street Fighter, Resident Evil|Osaka, Japon|Japon|1|jeux-video
+9684.T|Square Enix|Jeux vidéo : Final Fantasy, Dragon Quest|Tokyo, Japon|Japon|1|jeux-video
+9766.T|Konami|Jeux vidéo : eFootball, Yu-Gi-Oh!|Tokyo, Japon|Japon|1|jeux-video
+7832.T|Bandai Namco|Jeux vidéo et jouets : Pac-Man, Gundam|Tokyo, Japon|Japon|1|jeux-video
+6460.T|Sega Sammy|Jeux vidéo : Sonic|Tokyo, Japon|Japon|2|jeux-video
+7936.T|Asics|Chaussures de sport|Kobe, Japon|Japon|1|luxe-mode
+8136.T|Sanrio|Licences : Hello Kitty|Tokyo, Japon|Japon|3|medias-loisirs
+5108.T|Bridgestone|Pneumatiques|Tokyo, Japon|Japon|1|automobile
+4911.T|Shiseido|Cosmétiques|Tokyo, Japon|Japon|2|sante-beaute
+7309.T|Shimano|Équipements de vélo et de pêche|Sakai, Japon|Japon|2|medias-loisirs
+4661.T|Oriental Land|Parc Tokyo Disney Resort|Urayasu, Japon|Japon|3|medias-loisirs
+005380.KS|Hyundai|Automobile|Séoul, Corée du Sud|Corée du Sud|1|automobile
+000270.KS|Kia|Automobile|Séoul, Corée du Sud|Corée du Sud|1|automobile
+066570.KS|LG Electronics|Téléviseurs et électroménager|Séoul, Corée du Sud|Corée du Sud|1|tech
+352820.KS|Hybe|Label de K-pop : BTS|Séoul, Corée du Sud|Corée du Sud|3|medias-loisirs
+259960.KS|Krafton|Jeux vidéo : PUBG|Seongnam, Corée du Sud|Corée du Sud|3|jeux-video
+XIACF|Xiaomi|Smartphones et voitures électriques|Pékin, Chine|Chine|1|tech
+002594.SZ|BYD|Voitures électriques et batteries|Shenzhen, Chine|Chine|1|automobile
+0992.HK|Lenovo|Ordinateurs|Hong Kong, Chine|Chine|1|tech
+9992.HK|Pop Mart|Figurines à collectionner : Labubu|Pékin, Chine|Chine|3|medias-loisirs
+PDD|PDD Holdings|Commerce en ligne : Temu, Pinduoduo|Dublin, Irlande|Chine|3|commerce
+BIDU|Baidu|Moteur de recherche|Pékin, Chine|Chine|2|tech
+NTES|NetEase|Jeux vidéo|Hangzhou, Chine|Chine|3|jeux-video
+BILI|Bilibili|Vidéo en ligne|Shanghai, Chine|Chine|3|medias-loisirs
+NIO|Nio|Voitures électriques|Shanghai, Chine|Chine|3|automobile
+XPEV|XPeng|Voitures électriques|Guangzhou, Chine|Chine|3|automobile
+600519.SS|Kweichow Moutai|Alcool baijiu|Renhuai, Chine|Chine|3|alimentation
+2353.TW|Acer|Ordinateurs|New Taipei, Taïwan|Taïwan|1|tech
+2357.TW|Asus|Ordinateurs et cartes mères|Taipei, Taïwan|Taïwan|1|tech
+2498.TW|HTC|Smartphones et casques VR|Taoyuan, Taïwan|Taïwan|2|tech
+2317.TW|Foxconn|Assemblage d'iPhone et d'électronique|New Taipei, Taïwan|Taïwan|2|tech
+TMPV.NS|Tata Motors|Automobile : Jaguar, Land Rover|Mumbai, Inde|Inde|2|automobile
+BB|BlackBerry|Logiciels, ex-fabricant de smartphones|Waterloo, Canada|Canada|1|tech
+GOOS|Canada Goose|Parkas de luxe|Toronto, Canada|Canada|2|luxe-mode
+DOO|BRP|Motoneiges et jet-skis : Ski-Doo, Sea-Doo|Valcourt, Canada|Canada|3|automobile
+GIL|Gildan|T-shirts et sous-vêtements|Montréal, Canada|Canada|3|luxe-mode
+PBR|Petrobras|Pétrole et gaz|Rio de Janeiro, Brésil|Brésil|3|energie-industrie
+EMBJ|Embraer|Avions|São José dos Campos, Brésil|Brésil|2|aeronautique
+NU|Nubank|Banque en ligne|São Paulo, Brésil|Brésil|3|banque-assurance
+GRAB|Grab|VTC et livraison|Singapour|Singapour|3|transport-voyage
+SE|Sea|Jeux vidéo et commerce en ligne : Shopee|Singapour|Singapour|3|jeux-video
+WIX|Wix|Création de sites web|Tel Aviv, Israël|Israël|1|tech
+TEVA|Teva|Médicaments génériques|Tel Aviv, Israël|Israël|3|sante-beaute
+FVRR|Fiverr|Plateforme de freelances|Tel Aviv, Israël|Israël|3|tech
+UPWK|Upwork|Plateforme de freelances|États-Unis|États-Unis|3|tech
+CHGG|Chegg|Aide aux devoirs en ligne|Santa Clara, États-Unis|États-Unis|3|tech
+COUR|Coursera|Cours en ligne|Mountain View, États-Unis|États-Unis|3|tech
+REAL|The RealReal|Luxe d'occasion en ligne|San Francisco, États-Unis|États-Unis|3|luxe-mode
+CHWY|Chewy|Animalerie en ligne|Plantation, États-Unis|États-Unis|3|commerce
+W|Wayfair|Meubles en ligne|Boston, États-Unis|États-Unis|3|commerce
+BIRD|Allbirds|Baskets en laine|San Francisco, États-Unis|États-Unis|3|luxe-mode
+WRBY|Warby Parker|Lunettes|New York, États-Unis|États-Unis|3|sante-beaute
+FIGS|Figs|Tenues médicales|Santa Monica, États-Unis|États-Unis|3|luxe-mode
+SPCE|Virgin Galactic|Tourisme spatial|Tustin, États-Unis|États-Unis|1|aeronautique
+JBLU|JetBlue|Compagnie aérienne à bas coût|New York, États-Unis|États-Unis|2|transport-voyage
+YELP|Yelp|Avis sur les commerces|San Francisco, États-Unis|États-Unis|2|tech
+GDDY|GoDaddy|Noms de domaine et hébergement|Tempe, États-Unis|États-Unis|3|tech
+NET|Cloudflare|Sécurité et accélération web|San Francisco, États-Unis|États-Unis|1|tech
+TEAM|Atlassian|Logiciels : Jira, Trello|Sydney, Australie|Australie|2|tech
+EVO.ST|Evolution|Jeux de casino en ligne|Stockholm, Suède|Suède|3|medias-loisirs
+XRX|Xerox|Imprimantes et photocopieurs|Norwalk, États-Unis|États-Unis|2|tech
+KODK|Kodak|Pellicules et impression|Rochester, États-Unis|États-Unis|1|tech
+NWL|Newell Brands|Stylos Parker, Rotring et biberons NUK|Atlanta, États-Unis|États-Unis|3|commerce
+CRCT|Cricut|Machines de découpe créative|South Jordan, États-Unis|États-Unis|3|commerce
+SAM|Boston Beer|Bières Samuel Adams|Boston, États-Unis|États-Unis|3|alimentation
+OTLY|Oatly|Boissons à l'avoine|Malmö, Suède|Suède|2|alimentation
+EOAN.DE|E.ON|Électricité et gaz|Essen, Allemagne|Allemagne|2|energie-industrie
+DKNG|DraftKings|Paris sportifs|Boston, États-Unis|États-Unis|3|medias-loisirs
+7270.T|Subaru|Automobile|Tokyo, Japon|Japon|1|automobile
+7211.T|Mitsubishi Motors|Automobile|Tokyo, Japon|Japon|1|automobile
+7202.T|Isuzu|Camions et pick-up|Yokohama, Japon|Japon|3|automobile
+0175.HK|Geely|Automobile : Geely, Lynk & Co, Zeekr|Hangzhou, Chine|Chine|2|automobile
+601633.SS|Great Wall Motors|Automobile : Haval, Ora|Baoding, Chine|Chine|3|automobile
+600104.SS|SAIC Motor|Automobile : MG|Shanghai, Chine|Chine|3|automobile
+LI|Li Auto|Voitures électriques et hybrides|Pékin, Chine|Chine|3|automobile
+9863.HK|Leapmotor|Voitures électriques|Hangzhou, Chine|Chine|2|automobile
+9973.HK|Chery|Automobile : Omoda, Jaecoo|Wuhu, Chine|Chine|3|automobile
+601238.SS|GAC|Automobile : Aion, Trumpchi|Guangzhou, Chine|Chine|3|automobile
+000625.SZ|Changan|Automobile : Deepal, Avatr|Chongqing, Chine|Chine|3|automobile
+601127.SS|Seres|Voitures électriques : Aito|Chongqing, Chine|Chine|3|automobile
+PSNY|Polestar|Voitures électriques|Göteborg, Suède|Suède|2|automobile
+VFS|VinFast|Voitures électriques|Haiphong, Vietnam|Vietnam|3|automobile
+LOT|Lotus Technology|Voitures de sport électriques|Wuhan, Chine|Chine|1|automobile
+M&M.NS|Mahindra|Voitures, SUV et tracteurs|Mumbai, Inde|Inde|3|automobile
+MARUTI.NS|Maruti Suzuki|Automobile|New Delhi, Inde|Inde|3|automobile
+DTG.F|Daimler Truck|Camions et bus Mercedes-Benz|Leinfelden-Echterdingen, Allemagne|Allemagne|2|automobile
+8TRA.DE|Traton|Camions : MAN, Scania|Munich, Allemagne|Allemagne|3|automobile
+PCAR|Paccar|Camions : DAF, Kenworth, Peterbilt|Bellevue, États-Unis|États-Unis|3|automobile
+IVG.MI|Iveco|Camions, utilitaires et bus|Turin, Italie|Italie|2|automobile
+BAJAJ-AUTO.NS|Bajaj Auto|Motos et tricycles, avec KTM|Pune, Inde|Inde|3|automobile
+HEROMOTOCO.NS|Hero MotoCorp|Motos et scooters|New Delhi, Inde|Inde|3|automobile
+EICHERMOT.NS|Eicher Motors|Motos Royal Enfield et camions|Gurugram, Inde|Inde|3|automobile
+7012.T|Kawasaki|Motos, trains et équipements industriels|Kobe, Japon|Japon|1|automobile
+PII|Polaris|Quads et motoneiges|Medina, États-Unis|États-Unis|3|automobile
+LVWR|LiveWire|Motos électriques, filiale de Harley-Davidson|Milwaukee, États-Unis|États-Unis|3|automobile
+NIU|Niu|Scooters électriques|Pékin, Chine|Chine|3|automobile
+1585.HK|Yadea|Scooters et vélos électriques|Wuxi, Chine|Chine|3|automobile
+WGO|Winnebago|Camping-cars|Eden Prairie, États-Unis|États-Unis|3|automobile
+FR.PA|Valeo|Équipements automobiles : éclairage, essuie-glaces|Paris, France|France|1|automobile
+FRVIA.PA|Forvia|Équipements automobiles : Faurecia, Hella|Nanterre, France|France|3|automobile
+OPM.PA|OPmobility|Équipements automobiles, ex-Plastic Omnium|Levallois-Perret, France|France|3|automobile
+CON.DE|Continental|Pneumatiques|Hanovre, Allemagne|Allemagne|1|automobile
+SHA0.DE|Schaeffler|Roulements et pièces automobiles|Herzogenaurach, Allemagne|Allemagne|3|automobile
+6902.T|Denso|Équipements automobiles|Kariya, Japon|Japon|3|automobile
+5101.T|Yokohama Rubber|Pneumatiques|Hiratsuka, Japon|Japon|2|automobile
+161390.KS|Hankook|Pneumatiques|Seongnam, Corée du Sud|Corée du Sud|3|automobile
+012330.KS|Hyundai Mobis|Pièces et équipements automobiles|Séoul, Corée du Sud|Corée du Sud|1|automobile
+MGA|Magna|Équipements et assemblage automobiles|Aurora, Canada|Canada|3|automobile
+BRE.MI|Brembo|Freins|Bergame, Italie|Italie|2|automobile
+ALV|Autoliv|Airbags et ceintures de sécurité|Stockholm, Suède|Suède|3|automobile
+300750.SZ|CATL|Batteries de voitures électriques|Ningde, Chine|Chine|3|automobile
+MBLY|Mobileye|Aide à la conduite et conduite autonome|Jérusalem, Israël|Israël|3|automobile
+CVNA|Carvana|Vente en ligne de voitures d'occasion|Tempe, États-Unis|États-Unis|3|automobile
+KMX|CarMax|Vente de voitures d'occasion|Richmond, États-Unis|États-Unis|3|automobile
+AZO|AutoZone|Magasins de pièces automobiles|Memphis, États-Unis|États-Unis|3|automobile
+SIX2.F|Sixt|Location de voitures|Pullach, Allemagne|Allemagne|2|automobile
+AG1.F|Auto1|Vente de voitures d'occasion : Autohero|Berlin, Allemagne|Allemagne|3|automobile
+SLBEN.LS|Benfica|Club de football|Lisbonne, Portugal|Portugal|1|football
+FCP.LS|FC Porto|Club de football|Porto, Portugal|Portugal|1|football
+SCP.LS|Sporting Portugal|Club de football|Lisbonne, Portugal|Portugal|2|football
+SCB.LS|Sporting Braga|Club de football|Braga, Portugal|Portugal|3|football
+SSL.MI|Lazio Rome|Club de football|Rome, Italie|Italie|1|football
+GSRAY.IS|Galatasaray|Club de football|Istanbul, Turquie|Turquie|1|football
+FENER.IS|Fenerbahçe|Club de football|Istanbul, Turquie|Turquie|2|football
+BJKAS.IS|Beşiktaş|Club de football|Istanbul, Turquie|Turquie|2|football
+TSPOR.IS|Trabzonspor|Club de football|Trabzon, Turquie|Turquie|3|football
+CCP.L|Celtic Glasgow|Club de football|Glasgow, Royaume-Uni|Royaume-Uni|2|football
+PARKEN.CO|FC Copenhague|Club de football et stade Parken|Copenhague, Danemark|Danemark|3|football
+GE|GE Aerospace|Moteurs d'avion|Evendale, États-Unis|États-Unis|1|aeronautique
+RTX|RTX|Moteurs Pratt & Whitney et missiles Raytheon|Arlington, États-Unis|États-Unis|2|aeronautique
+GD|General Dynamics|Jets Gulfstream, chars et sous-marins|Reston, États-Unis|États-Unis|2|aeronautique
+NOC|Northrop Grumman|Bombardiers furtifs B-2 et B-21, spatial|Falls Church, États-Unis|États-Unis|2|aeronautique
+BA.L|BAE Systems|Défense : avions Eurofighter, sous-marins|Farnborough, Royaume-Uni|Royaume-Uni|2|aeronautique
+7011.T|Mitsubishi Heavy Industries|Fusées, avions, turbines et navires|Tokyo, Japon|Japon|2|aeronautique
+HONA|Honeywell Aerospace|Moteurs et équipements d'avion|Phoenix, États-Unis|États-Unis|2|aeronautique
+LHX|L3Harris|Électronique de défense et moteurs de fusée|Melbourne, États-Unis|États-Unis|3|aeronautique
+HWM|Howmet Aerospace|Pièces de moteurs d'avion|Pittsburgh, États-Unis|États-Unis|3|aeronautique
+TDG|TransDigm|Pièces d'avion|Cleveland, États-Unis|États-Unis|3|aeronautique
+HEI|Heico|Pièces d'avion de rechange|Hollywood, États-Unis|États-Unis|3|aeronautique
+HAL.NS|Hindustan Aeronautics|Avions de chasse et hélicoptères|Bengaluru, Inde|Inde|3|aeronautique
+SAAB-B.ST|Saab|Avions de chasse Gripen et défense|Stockholm, Suède|Suède|1|aeronautique
+LDO.MI|Leonardo|Hélicoptères, avions et défense|Rome, Italie|Italie|2|aeronautique
+012450.KS|Hanwha Aerospace|Moteurs, fusées et artillerie|Changwon, Corée du Sud|Corée du Sud|3|aeronautique
+047810.KS|Korea Aerospace Industries|Avions de chasse et d'entraînement|Sacheon, Corée du Sud|Corée du Sud|3|aeronautique
+BBD-B.TO|Bombardier|Jets d'affaires Global et Challenger|Montréal, Canada|Canada|1|aeronautique
+CAE|CAE|Simulateurs de vol|Montréal, Canada|Canada|3|aeronautique
+MTX.DE|MTU Aero Engines|Moteurs d'avion|Munich, Allemagne|Allemagne|3|aeronautique
+600760.SS|AVIC Shenyang Aircraft|Avions de chasse|Shenyang, Chine|Chine|3|aeronautique
+7013.T|IHI|Moteurs d'avion et machines industrielles|Tokyo, Japon|Japon|3|aeronautique
+TXT|Textron|Avions Cessna et Beechcraft, hélicoptères Bell|Providence, États-Unis|États-Unis|2|aeronautique
+MRO.L|Melrose|Pièces d'avion : GKN Aerospace|Birmingham, Royaume-Uni|Royaume-Uni|3|aeronautique
+AVAV|AeroVironment|Drones militaires|Arlington, États-Unis|États-Unis|3|aeronautique
+KTOS|Kratos|Drones militaires et défense|San Diego, États-Unis|États-Unis|3|aeronautique
+FII.PA|Lisi|Fixations pour avions et voitures|Paris, France|France|3|aeronautique
+EXA.PA|Exail|Drones marins et navigation|Paris, France|France|3|aeronautique
+FGA.PA|Figeac Aero|Pièces d'avion|Figeac, France|France|3|aeronautique
+LAT.PA|Latécoère|Portes d'avion et câblage|Toulouse, France|France|2|aeronautique
+JOBY|Joby Aviation|Taxis volants électriques|Santa Cruz, États-Unis|États-Unis|2|aeronautique
+ACHR|Archer Aviation|Taxis volants électriques|San José, États-Unis|États-Unis|3|aeronautique
+EVTL|Vertical Aerospace|Taxis volants électriques|Bristol, Royaume-Uni|Royaume-Uni|3|aeronautique
+EH|EHang|Drones-taxis autonomes|Guangzhou, Chine|Chine|3|aeronautique
+RKLB|Rocket Lab|Fusées Electron et Neutron|Long Beach, États-Unis|États-Unis|2|aeronautique
+FLY|Firefly Aerospace|Fusées et atterrisseurs lunaires|Cedar Park, États-Unis|États-Unis|3|aeronautique
+LUNR|Intuitive Machines|Atterrisseurs lunaires|Houston, États-Unis|États-Unis|3|aeronautique
+RDW|Redwire|Équipements pour satellites et stations spatiales|Jacksonville, États-Unis|États-Unis|3|aeronautique
+VOYG|Voyager Technologies|Défense et station spatiale Starlab|Denver, États-Unis|États-Unis|3|aeronautique
+PL|Planet Labs|Images de la Terre par satellite|San Francisco, États-Unis|États-Unis|3|aeronautique
+ASTS|AST SpaceMobile|Internet par satellite pour téléphones|Midland, États-Unis|États-Unis|3|aeronautique
+GSAT|Globalstar|Téléphonie par satellite|Covington, États-Unis|États-Unis|3|aeronautique
+IRDM|Iridium|Téléphones satellite|McLean, États-Unis|États-Unis|2|aeronautique
+VSAT|Viasat|Internet par satellite, wifi en avion|Carlsbad, États-Unis|États-Unis|3|aeronautique
+ETL.PA|Eutelsat|Satellites de télévision et internet : OneWeb|Paris, France|France|1|aeronautique
+SESG.PA|SES|Satellites de télévision : Astra|Betzdorf, Luxembourg|Luxembourg|2|aeronautique
+MDA|MDA Space|Robotique spatiale : bras Canadarm|Brampton, Canada|Canada|3|aeronautique
+OHB.DE|OHB|Satellites : Galileo|Brême, Allemagne|Allemagne|3|aeronautique
+AVIO.MI|Avio|Fusées Vega|Colleferro, Italie|Italie|3|aeronautique
+601698.SS|China Satcom|Satellites de télécommunications|Pékin, Chine|Chine|3|aeronautique
+RHM.F|Rheinmetall|Chars, canons et munitions|Düsseldorf, Allemagne|Allemagne|2|aeronautique
+HAG.F|Hensoldt|Radars et capteurs militaires|Taufkirchen, Allemagne|Allemagne|3|aeronautique
+ESLT|Elbit Systems|Drones et électronique militaire|Haïfa, Israël|Israël|3|aeronautique
+KOG.OL|Kongsberg|Missiles et systèmes de défense|Kongsberg, Norvège|Norvège|3|aeronautique
+BEL.NS|Bharat Electronics|Radars et électronique militaire|Bengaluru, Inde|Inde|3|aeronautique
+ASELS.IS|Aselsan|Électronique militaire|Ankara, Turquie|Turquie|3|aeronautique
+BAB.L|Babcock|Maintenance de navires et sous-marins militaires|Londres, Royaume-Uni|Royaume-Uni|3|aeronautique
+QQ.L|QinetiQ|Technologies et essais de défense|Farnborough, Royaume-Uni|Royaume-Uni|3|aeronautique
+IDR.MC|Indra|Radars, défense et informatique|Madrid, Espagne|Espagne|3|aeronautique
+AXON|Axon|Pistolets Taser et caméras-piétons|Scottsdale, États-Unis|États-Unis|2|aeronautique
+HII|Huntington Ingalls|Porte-avions et sous-marins nucléaires|Newport News, États-Unis|États-Unis|3|aeronautique
+SWBI|Smith & Wesson|Pistolets et revolvers|Maryville, États-Unis|États-Unis|1|aeronautique
+FCT.MI|Fincantieri|Navires militaires et paquebots|Trieste, Italie|Italie|3|aeronautique

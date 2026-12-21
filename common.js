@@ -23,3 +23,12 @@ function makeHints(c, excluded = []) {
     }
   };
 }
+
+// Secteurs : [identifiant de la colonne `sector` de companies.csv, nom affiché]. Une entreprise a un seul secteur.
+const SECTORS = [
+  ['automobile', 'Automobile et motos'], ['aeronautique', 'Aéronautique, espace et défense'], ['football', 'Clubs de foot'],
+  ['luxe-mode', 'Luxe et mode'], ['tech', 'Tech et télécoms'], ['jeux-video', 'Jeux vidéo'],
+  ['medias-loisirs', 'Médias et loisirs'], ['alimentation', 'Alimentation et boissons'], ['restauration', 'Restauration'],
+  ['commerce', 'Commerce et maison'], ['banque-assurance', 'Banque et assurance'], ['sante-beaute', 'Santé et beauté'],
+  ['transport-voyage', 'Transport et voyage'], ['energie-industrie', 'Énergie et industrie']
+];

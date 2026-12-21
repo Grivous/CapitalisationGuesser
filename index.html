@@ -127,16 +127,17 @@ header a:focus-visible,#home a:focus-visible{outline-color:#fff}
 .pile{grid-row:1/4;display:grid;grid-template-columns:repeat(4,58px);gap:8px}
 .pile i{width:58px;height:58px;border-radius:12px;background:#fff url(logos.png)}
 .rec{font-weight:600;font-size:15px}
-#countries{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-#countries a{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:14px;align-items:center;background:#fff;border-radius:18px;box-shadow:0 6px 0 #073f47;padding:14px 16px}
-#countries svg{grid-row:1/4;width:60px;height:40px;border-radius:6px;box-shadow:0 0 0 1px #10262b33;display:block}
-#countries strong{font:400 21px/1.1 "Lilita One",sans-serif}
-#countries span{font-size:15px}
-.soon{color:#fff;margin:0;padding:16px 20px;border:2px dashed #ffffff80;border-radius:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.grid a{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:14px;align-items:center;background:#fff;border-radius:18px;box-shadow:0 6px 0 #073f47;padding:14px 16px}
+.grid svg{grid-row:1/4;width:60px;height:40px;border-radius:6px;box-shadow:0 0 0 1px #10262b33;display:block}
+.grid strong{font:400 21px/1.1 "Lilita One",sans-serif}
+.grid span{font-size:15px}
+.grid i{grid-row:1/4;width:56px;height:56px;background:url(logos.png)}
+#sectors{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 
 @media(max-width:700px){
  #home .all{grid-template-columns:minmax(0,1fr);padding:18px}#home .all>*{grid-column:1!important}.pile{grid-row:auto;margin-bottom:12px;grid-template-columns:repeat(4,minmax(0,58px))}
- #countries{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#countries a{grid-template-columns:42px minmax(0,1fr);column-gap:10px;padding:10px}#countries svg{width:42px;height:28px}#countries strong{font-size:17px}#countries span{font-size:13px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid a{grid-template-columns:42px minmax(0,1fr);column-gap:10px;padding:10px}.grid svg{width:42px;height:28px}#sectors{grid-template-columns:repeat(2,minmax(0,1fr))}#sectors a{grid-template-columns:36px minmax(0,1fr);column-gap:8px}#sectors strong{font-size:16px!important}.grid i{zoom:.7}.grid strong{font-size:17px}.grid span{font-size:13px}
  #back{padding:5px 10px;font-size:14px}
  .set.end.ranked{grid-template-columns:minmax(0,1fr)}
  header{padding:6px 16px;gap:4px 12px}h1{font-size:24px}header p{font-size:14px}
@@ -168,11 +169,11 @@ header a:focus-visible,#home a:focus-visible{outline-color:#fff}
 
 <main class="stage">
   <div id="home" hidden>
-    <a class="all" href="#global"><span class="pile" id="pile"></span><strong>Défi global</strong><span class="sub">Toutes les entreprises, tous les pays</span><span class="rec"></span></a>
+    <a class="all" href="#global"><span class="pile" id="pile"></span><strong>Défi global</strong><span class="sub">Les entreprises les plus connues, tous pays confondus</span><span class="rec"></span></a>
     <h2>Par pays</h2>
-    <nav id="countries" aria-label="Défis par pays"></nav>
+    <nav id="countries" class="grid" aria-label="Défis par pays"></nav>
     <h2>Par secteur</h2>
-    <p class="soon">Luxe, automobile, jeux vidéo… Ces défis arrivent bientôt.</p>
+    <nav id="sectors" class="grid" aria-label="Défis par secteur"></nav>
   </div>
   <div class="set" id="set">
     <section class="screen">
@@ -268,21 +269,44 @@ const COUNTRIES = [
 ];
 const CHALLENGES = {global: {name: 'Défi global', pool: COMPANIES}};
 for (const [id, name] of COUNTRIES) CHALLENGES[id] = {name, pool: COMPANIES.filter(c => c.country === name)};
+for (const [id, name] of SECTORS) CHALLENGES[id] = {name, pool: COMPANIES.filter(c => c.sector === id)};
+// Le logo qui illustre chaque secteur dans le menu.
+const EMBLEMS = {automobile: 'RNO.PA', aeronautique: 'AIR.PA', football: 'OLG.PA', 'luxe-mode': 'ADS.DE', tech: 'MSFT', 'jeux-video': 'UBI.PA', 'medias-loisirs': 'DIS', alimentation: 'BN.PA', restauration: 'MCD', commerce: 'CA.PA', 'banque-assurance': 'BNP.PA', 'sante-beaute': 'PFE', 'transport-voyage': 'RYAAY', 'energie-industrie': 'TTE'};
 
-// Sans répétition d'une partie à l'autre tant que la pioche n'est pas vide.
+// Nombre d'entreprises à 1, 2 et 3 étoiles dans une partie.
+const MIX = ch => ch === 'global' ? [3, 2, 0] : [2, 2, 1];
+const ofLevel = (ch, i) => CHALLENGES[ch].pool.filter(c => c.stars === i + 1);
+// Entreprises qui peuvent sortir : celles des difficultés prévues, ou toutes s'il faut compléter.
+const inPlay = ch => MIX(ch).some((n, i) => ofLevel(ch, i).length < n) ? CHALLENGES[ch].pool : CHALLENGES[ch].pool.filter(c => MIX(ch)[c.stars - 1]);
+
+// Tire les entreprises d'une partie. Dans chaque difficulté, sans répétition tant que la pioche n'est pas vide.
 const keyOf = (base, ch) => ch === 'global' ? base : `${base}-${ch}`;
-function draw(n, ch) {
-  const all = CHALLENGES[ch].pool, key = keyOf('grandcap-vu', ch);
+function shuffle(list) {
+  const l = [...list];
+  for (let i = l.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [l[i], l[j]] = [l[j], l[i]];
+  }
+  return l;
+}
+function draw(ch) {
+  const key = keyOf('grandcap-vu', ch), chosen = [];
   let seen = [];
   try { seen = JSON.parse(localStorage.getItem(key)) || []; } catch {}
-  let pool = all.filter(c => !seen.includes(c.id));
-  if (pool.length < n) { pool = [...all]; seen = []; }
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
-  const ids = pool.slice(0, n).map(c => c.id);
-  try { localStorage.setItem(key, JSON.stringify([...seen, ...ids])); } catch {}
+  const take = (list, n) => {
+    const free = list.filter(c => !chosen.includes(c));
+    let picks = shuffle(free.filter(c => !seen.includes(c.id))).slice(0, n);
+    if (picks.length < n) {
+      picks = [...picks, ...shuffle(free.filter(c => seen.includes(c.id))).slice(0, n - picks.length)];
+      seen = seen.filter(id => !list.some(c => c.id === id));
+    }
+    chosen.push(...picks);
+  };
+  MIX(ch).forEach((n, i) => take(ofLevel(ch, i), n));
+  // Pas assez d'entreprises dans une difficulté : on complète avec les autres.
+  if (chosen.length < ROUNDS) take(CHALLENGES[ch].pool, ROUNDS - chosen.length);
+  const ids = shuffle(chosen).map(c => c.id);
+  try { localStorage.setItem(key, JSON.stringify([...new Set([...seen, ...ids])])); } catch {}
   return ids;
 }
 function best(v, ch = S.ch) {
@@ -300,7 +324,7 @@ const multAt = t => Math.max(1, TOP - Math.floor(t / STEP));
 const ratio = (a, b) => Math.min(a, b) / Math.max(a, b);
 
 function newGame(ch) {
-  S = {ch, game: uuid(), sent: false, ids: draw(ROUNDS, ch), round: 0, total: 0, log: [], record: false, guess: 0, time: 0, hints: {}, phase: 'ready'};
+  S = {ch, game: uuid(), sent: false, ids: draw(ch), round: 0, total: 0, log: [], record: false, guess: 0, time: 0, hints: {}, phase: 'ready'};
   render();
 }
 function startRound() {
@@ -531,14 +555,17 @@ function route() {
   const id = location.hash.slice(1), ch = Object.hasOwn(CHALLENGES, id) ? id : '';
   $('home').hidden = !!ch; $('set').hidden = !ch; $('desk').hidden = !ch; $('back').hidden = !ch; $('score').hidden = !ch; $('rec').hidden = !ch;
   document.title = ch ? `${CHALLENGES[ch].name} · Le Grand Cap` : 'Le Grand Cap';
-  $('count').textContent = CHALLENGES[ch || 'global'].pool.length;
+  $('count').textContent = inPlay(ch || 'global').length;
   if (ch) newGame(ch); else { S = null; showHome(); }
   scrollTo(0, 0);
 }
 function showHome() {
   const rec = ch => best(undefined, ch) ? `Record : ${pts(best(undefined, ch))}` : '';
-  $('countries').innerHTML = COUNTRIES.map(([id, name, flag]) => `<a href="#${id}"><svg viewBox="0 0 30 20" aria-hidden="true">${flag}</svg><strong>${name}</strong><span>${CHALLENGES[id].pool.length} entreprises</span><span class="rec">${rec(id)}</span></a>`).join('');
-  document.querySelector('.all .rec').textContent = [`${COMPANIES.length} entreprises`, rec('global')].filter(Boolean).join(' · ');
+  const card = (id, name, icon) => `<a href="#${id}">${icon}<strong>${name}</strong><span>${inPlay(id).length} entreprises</span><span class="rec">${rec(id)}</span></a>`;
+  $('countries').innerHTML = COUNTRIES.map(([id, name, flag]) => card(id, name, `<svg viewBox="0 0 30 20" aria-hidden="true">${flag}</svg>`)).join('');
+  $('sectors').innerHTML = SECTORS.map(([id, name]) => card(id, name, '<i></i>')).join('');
+  SECTORS.forEach(([id], i) => putLogo($('sectors').children[i].firstChild, byId[EMBLEMS[id]], 56));
+  document.querySelector('.all .rec').textContent = [`${inPlay('global').length} entreprises`, rec('global')].filter(Boolean).join(' · ');
 }
 $('pile').innerHTML = '<i></i>'.repeat(8);
 ['AAPL', 'MCD', 'RACE', 'NFLX', 'KO', '7974.T', 'SPOT', 'SBUX'].forEach((id, i) => putLogo($('pile').children[i], byId[id], 58));

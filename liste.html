@@ -29,7 +29,8 @@ input{flex:1 1 200px}
 #list strong{font:400 20px/1.1 "Lilita One",sans-serif;overflow-wrap:anywhere}
 #list p{margin:0;font-size:15px}
 dl{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:6px 0 0;padding-top:8px;border-top:1px solid #10262b26;font-size:15px}
-dt{font-weight:600}dd{margin:0}
+dl{align-items:center}dt{font-weight:600}dd{margin:0}
+dd select{width:100%;font-weight:400;font-size:15px;border-width:1px}
 .stars{display:flex;margin-left:-8px}
 .stars button{width:44px;height:44px;border:0;background:none;padding:6px;cursor:pointer;fill:#d3dcdd}
 .stars button.on{fill:#e0a100}.stars button:hover{fill:var(--pink)}
@@ -42,7 +43,8 @@ dt{font-weight:600}dd{margin:0}
 <div class="tools">
   <input id="q" type="search" placeholder="Nom ou activité" aria-label="Rechercher par nom ou activité">
   <select id="country" aria-label="Pays"><option value="">Tous les pays</option></select>
-  <select id="level" aria-label="Difficulté"><option value="">Toutes difficultés</option><option value="1">1 étoile, facile</option><option value="2">2 étoiles, moyen</option><option value="3">3 étoiles, difficile</option><option value="x">Notes modifiées</option></select>
+  <select id="sector" aria-label="Secteur"><option value="">Tous les secteurs</option></select>
+  <select id="level" aria-label="Difficulté"><option value="">Toutes difficultés</option><option value="1">1 étoile, facile</option><option value="2">2 étoiles, moyen</option><option value="3">3 étoiles, difficile</option><option value="x">Fiches modifiées</option></select>
   <select id="sort" aria-label="Tri"><option value="name">Par nom</option><option value="cap">Par capitalisation</option><option value="stars">Par difficulté</option></select>
   <button id="copy" disabled>Copier mes modifications</button>
   <button id="undo" disabled>Tout annuler</button>
@@ -54,16 +56,21 @@ dt{font-weight:600}dd{margin:0}
 <script src="common.js"></script>
 <script>
 {
-const $ = id => document.getElementById(id), KEY = 'grandcap-etoiles';
+const $ = id => document.getElementById(id), KEY = 'grandcap-etoiles', KEY2 = 'grandcap-secteurs';
 const WORDS = ['', 'facile', 'moyen', 'difficile'];
 const plain = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
-// Notes modifiées ici, gardées dans ce navigateur jusqu'à leur report dans companies.csv.
-let edits = {};
-try { edits = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-for (const id in edits) if (!byId[id] || byId[id].stars === edits[id]) delete edits[id];
-const level = c => edits[c.id] || c.stars;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(edits)); } catch {} };
+// Notes et secteurs modifiés ici, gardés dans ce navigateur jusqu'à leur report dans companies.csv.
+const load = (key, field) => {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+  for (const id in saved) if (!byId[id] || byId[id][field] === saved[id]) delete saved[id];
+  return saved;
+};
+let edits = load(KEY, 'stars'), moved = load(KEY2, 'sector');
+const level = c => edits[c.id] || c.stars, sector = c => moved[c.id] || c.sector;
+const isChanged = c => c.id in edits || c.id in moved;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(edits)); localStorage.setItem(KEY2, JSON.stringify(moved)); } catch {} };
 
 const items = COMPANIES.map((c, i) => {
   const li = document.createElement('li');
@@ -73,6 +80,14 @@ const items = COMPANIES.map((c, i) => {
   name.textContent = c.name; where.textContent = `${c.country} · ${fmt(c.cap)}`;
   dl.append(...[['Activité', h.does], ['Rang mondial', h.rank], ['Comparaison', h.peers], ['Fourchette', h.range]].flatMap(([t, d]) => [
     Object.assign(document.createElement('dt'), {textContent: t}), Object.assign(document.createElement('dd'), {textContent: d.text})]));
+  const select = document.createElement('select'), dt = document.createElement('dt'), dd = document.createElement('dd');
+  select.append(...SECTORS.map(([id, label]) => new Option(label, id)));
+  select.setAttribute('aria-label', `Secteur de ${c.name}`);
+  select.onchange = () => {
+    if (select.value === c.sector) delete moved[c.id]; else moved[c.id] = select.value;
+    save(); paint(item); summary();
+  };
+  dt.textContent = 'Secteur'; dd.append(select); dl.prepend(dt, dd);
   stars.setAttribute('aria-label', `Difficulté de ${c.name}`);
   stars.innerHTML = [1, 2, 3].map(n => `<button data-n="${n}" title="${n} sur 3, ${WORDS[n]}" aria-label="${n} sur 3, ${WORDS[n]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></button>`).join('');
   stars.onclick = e => {
@@ -81,40 +96,43 @@ const items = COMPANIES.map((c, i) => {
     if (n === c.stars) delete edits[c.id]; else edits[c.id] = n;
     save(); paint(item); summary();
   };
-  const item = {c, li, buttons: [...stars.children], text: plain(`${c.name} ${c.does}`)};
+  const item = {c, li, select, buttons: [...stars.children], text: plain(`${c.name} ${c.does}`)};
   paint(item);
   return item;
 });
 
-function paint({c, li, buttons}) {
+function paint({c, li, select, buttons}) {
+  select.value = sector(c);
   const n = level(c);
   buttons.forEach((b, i) => { b.classList.toggle('on', i < n); b.setAttribute('aria-pressed', i + 1 === n); });
-  li.classList.toggle('changed', c.id in edits);
+  li.classList.toggle('changed', isChanged(c));
 }
 function summary() {
-  const n = Object.keys(edits).length, count = [1, 2, 3].map(l => COMPANIES.filter(c => level(c) === l).length);
+  const n = COMPANIES.filter(isChanged).length, count = [1, 2, 3].map(l => COMPANIES.filter(c => level(c) === l).length);
   $('counts').textContent = `${count[0]} faciles, ${count[1]} moyennes, ${count[2]} difficiles`;
+  SECTORS.forEach(([id, label], i) => { $('sector').options[i + 1].textContent = `${label} (${COMPANIES.filter(c => sector(c) === id).length})`; });
   $('copy').disabled = $('undo').disabled = !n;
   const shown = $('list').children.length;
-  $('info').textContent = `${shown} entreprise${shown > 1 ? 's' : ''} affichée${shown > 1 ? 's' : ''}${n ? `, ${n} note${n > 1 ? 's' : ''} modifiée${n > 1 ? 's' : ''}` : ''}`;
+  $('info').textContent = `${shown} entreprise${shown > 1 ? 's' : ''} affichée${shown > 1 ? 's' : ''}${n ? `, ${n} fiche${n > 1 ? 's' : ''} modifiée${n > 1 ? 's' : ''}` : ''}`;
 }
 function filter() {
-  const q = plain($('q').value.trim()), country = $('country').value, lv = $('level').value, by = $('sort').value;
+  const q = plain($('q').value.trim()), country = $('country').value, sec = $('sector').value, lv = $('level').value, by = $('sort').value;
   const order = {name: (a, b) => a.name.localeCompare(b.name, 'fr'), cap: (a, b) => b.cap - a.cap, stars: (a, b) => level(a) - level(b) || a.name.localeCompare(b.name, 'fr')}[by];
   $('list').replaceChildren(...items
-    .filter(({c, text}) => text.includes(q) && (!country || c.country === country) && (!lv || (lv === 'x' ? c.id in edits : level(c) === Number(lv))))
+    .filter(({c, text}) => text.includes(q) && (!country || c.country === country) && (!sec || sector(c) === sec) && (!lv || (lv === 'x' ? isChanged(c) : level(c) === Number(lv))))
     .sort((a, b) => order(a.c, b.c)).map(x => x.li));
   summary();
 }
 
 $('country').append(...[...new Set(COMPANIES.map(c => c.country))].sort((a, b) => a.localeCompare(b, 'fr')).map(n => new Option(n, n)));
-for (const id of ['q', 'country', 'level', 'sort']) $(id).oninput = filter;
+$('sector').append(...SECTORS.map(([id, label]) => new Option(label, id)));
+for (const id of ['q', 'country', 'sector', 'level', 'sort']) $(id).oninput = filter;
 $('copy').onclick = async () => {
-  const text = Object.entries(edits).map(([id, n]) => `${id}|${byId[id].name}|${n}`).join('\n');
+  const text = COMPANIES.filter(isChanged).map(c => `${c.id}|${c.name}|${level(c)}|${sector(c)}`).join('\n');
   try { await navigator.clipboard.writeText(text); $('info').textContent = 'Modifications copiées : collez-les à Claude.'; }
   catch { $('info').textContent = 'Copie refusée par le navigateur.'; }
 };
-$('undo').onclick = () => { edits = {}; save(); items.forEach(paint); filter(); };
+$('undo').onclick = () => { edits = {}; moved = {}; save(); items.forEach(paint); filter(); };
 filter();
 }
 </script>
