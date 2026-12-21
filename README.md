@@ -1,6 +1,6 @@
 # CapitalisationGuesser
 
-Jeu de navigateur : devinez la capitalisation boursière de 5 entreprises, dans un défi global, par pays ou par secteur.
+Jeu de navigateur : devinez le chiffre d'affaires de 5 entreprises, dans un défi global, par pays ou par secteur.
 
 ## Règles
 
@@ -24,7 +24,7 @@ Ouvrir `index.html` dans un navigateur. Il n'y a rien à installer ni à compile
 | `liste.html` | La liste des entreprises avec logos, pour relire les notes de difficulté |
 | `companies.csv` | La liste des entreprises, à modifier à la main |
 | `common.js` | Le calcul des indices, partagé par le jeu et la liste |
-| `data.js` | Capitalisations et rangs, généré |
+| `data.js` | Chiffres d'affaires (12 derniers mois publiés) et rangs, généré |
 | `logos.png` | Planche de logos, générée |
 | `update.ps1` | Régénère `data.js` et `logos.png` (Windows, avec Edge ou Chrome) |
 | `cloudflare/worker.js` | Le serveur du classement |
@@ -49,6 +49,10 @@ La colonne `stars` de `companies.csv` note la notoriété de chaque entreprise :
 
 La colonne `sector` de `companies.csv` donne le secteur de chaque entreprise, parmi ceux de `SECTORS` dans `common.js`. Elle sert de filtre dans `liste.html` et définit les défis par secteur.
 
+## Chiffres d'affaires
+
+Chaque chiffre couvre 12 mois consécutifs : les quatre derniers trimestres publiés. Quand la source additionne des trimestres qui ne se suivent pas, `update.ps1` prend à la place le dernier chiffre sur 12 mois de la page de l'entreprise.
+
 ## Sources
 
-Capitalisations et logos : [companiesmarketcap.com](https://companiesmarketcap.com/). Les logos appartiennent à leurs propriétaires.
+Chiffres d'affaires et logos : [companiesmarketcap.com](https://companiesmarketcap.com/). Les logos appartiennent à leurs propriétaires.

@@ -45,7 +45,7 @@ dd select{width:100%;font-weight:400;font-size:15px;border-width:1px}
   <select id="country" aria-label="Pays"><option value="">Tous les pays</option></select>
   <select id="sector" aria-label="Secteur"><option value="">Tous les secteurs</option></select>
   <select id="level" aria-label="Difficulté"><option value="">Toutes difficultés</option><option value="1">1 étoile, facile</option><option value="2">2 étoiles, moyen</option><option value="3">3 étoiles, difficile</option><option value="x">Fiches modifiées</option></select>
-  <select id="sort" aria-label="Tri"><option value="name">Par nom</option><option value="cap">Par capitalisation</option><option value="stars">Par difficulté</option></select>
+  <select id="sort" aria-label="Tri"><option value="name">Par nom</option><option value="revenue">Par chiffre d'affaires</option><option value="stars">Par difficulté</option></select>
   <button id="copy" disabled>Copier mes modifications</button>
   <button id="undo" disabled>Tout annuler</button>
   <p id="info" role="status"></p>
@@ -77,7 +77,7 @@ const items = COMPANIES.map((c, i) => {
   li.innerHTML = '<div class="logo"></div><strong></strong><p></p><div class="stars" role="group"></div><dl></dl>';
   const [logo, name, where, stars, dl] = li.children, h = makeHints(c);
   logo.style.backgroundPosition = `${-72 * (i % 16)}px ${-72 * Math.floor(i / 16)}px`;
-  name.textContent = c.name; where.textContent = `${c.country} · ${fmt(c.cap)}`;
+  name.textContent = c.name; where.textContent = `${c.country} · ${fmt(c.revenue)}`;
   dl.append(...[['Activité', h.does], ['Rang mondial', h.rank], ['Comparaison', h.peers], ['Fourchette', h.range]].flatMap(([t, d]) => [
     Object.assign(document.createElement('dt'), {textContent: t}), Object.assign(document.createElement('dd'), {textContent: d.text})]));
   const select = document.createElement('select'), dt = document.createElement('dt'), dd = document.createElement('dd');
@@ -117,7 +117,7 @@ function summary() {
 }
 function filter() {
   const q = plain($('q').value.trim()), country = $('country').value, sec = $('sector').value, lv = $('level').value, by = $('sort').value;
-  const order = {name: (a, b) => a.name.localeCompare(b.name, 'fr'), cap: (a, b) => b.cap - a.cap, stars: (a, b) => level(a) - level(b) || a.name.localeCompare(b.name, 'fr')}[by];
+  const order = {name: (a, b) => a.name.localeCompare(b.name, 'fr'), revenue: (a, b) => b.revenue - a.revenue, stars: (a, b) => level(a) - level(b) || a.name.localeCompare(b.name, 'fr')}[by];
   $('list').replaceChildren(...items
     .filter(({c, text}) => text.includes(q) && (!country || c.country === country) && (!sec || sector(c) === sec) && (!lv || (lv === 'x' ? isChanged(c) : level(c) === Number(lv))))
     .sort((a, b) => order(a.c, b.c)).map(x => x.li));
