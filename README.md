@@ -28,6 +28,7 @@ Ouvrir `index.html` dans un navigateur. Il n'y a rien à installer ni à compile
 | `data.js` | Chiffres d'affaires (12 derniers mois publiés) et rangs, généré |
 | `logos.png` | Planche de logos, générée |
 | `update.ps1` | Régénère `data.js` et `logos.png` (Windows, avec Edge ou Chrome) |
+| `CNAME` | L'adresse du site pour GitHub Pages, à garder identique à `SITE` dans le Worker |
 | `cloudflare/worker.js` | Le serveur du classement et des comptes |
 
 ## Mettre à jour les données

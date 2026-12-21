@@ -4,8 +4,8 @@
 // GET  /login    -> envoie le joueur chez Google ; /callback reçoit la réponse et le ramène au jeu avec un code
 // POST /session  -> échange ce code contre une session ; /name choisit le pseudo ; /logout ; /delete
 // Réglages à créer sur Cloudflare : GOOGLE_CLIENT_ID (variable) et GOOGLE_CLIENT_SECRET (secret).
-const SITE = 'https://grivous.github.io/CapitalisationGuesser/';
-const ORIGINS = ['https://grivous.github.io'];
+const SITE = 'https://capitalisationguesser.grivous.com/';
+const ORIGINS = ['https://capitalisationguesser.grivous.com', 'https://grivous.github.io'];
 const ROUNDS = 5, MAX = 1000, TOP = 10, PER_MINUTE = 6;
 const CHALLENGE = /^[a-z0-9-]{1,30}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
