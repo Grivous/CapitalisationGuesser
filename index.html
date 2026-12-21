@@ -149,10 +149,15 @@ header a:focus-visible,#home a:focus-visible{outline-color:#fff}
 #earners b{grid-column:1/-1;align-self:end;margin-top:8px;font-size:21px;color:#b8255a;white-space:nowrap}
 @media(max-width:1000px){#earners{grid-template-columns:minmax(0,1fr);gap:8px}#earners li{grid-template-rows:auto auto;grid-template-columns:48px minmax(0,1fr) auto;padding:8px 12px}#earners b{grid-area:1/3/3/4;align-self:center;margin:0}}
 
-#rules{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 20px);overflow:auto;border:8px solid var(--sun);border-radius:26px;padding:18px 24px 22px;background:var(--paper);color:var(--ink)}
-#rules::backdrop{background:#073f47cc}
-#rules h2{margin:0 0 4px;font-size:30px;line-height:1.1}
+#rules,#account{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 20px);overflow:auto;border:8px solid var(--sun);border-radius:26px;padding:18px 24px 22px;background:var(--paper);color:var(--ink)}
+#rules::backdrop,#account::backdrop{background:#073f47cc}
+#rules h2,#account h2{margin:0 0 4px;font-size:30px;line-height:1.1}
 #rules p{margin:0}
+#account{width:min(480px,calc(100vw - 24px))}#account p{margin:8px 0 0}#account div{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}#account button{font-size:17px;padding:8px 16px}
+#account button.alt,#retry{box-shadow:0 5px 0 #10262b33}#account button.alt{background:#e6eeee}#account a,#guest a{color:#0a6a70}
+#acc{margin-left:auto;min-height:40px;padding:6px 14px;font:600 16px Outfit,sans-serif;background:none;border-radius:12px;box-shadow:inset 0 0 0 2px #ffffff66;max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#acc:hover{background:#fff;color:var(--ink)}#acc:focus-visible{outline-color:#fff}
+#guest p{margin-bottom:10px}#guest small{display:block;margin-top:12px;font-size:14px}
 #rules ol{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:10px}
 #rules li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;line-height:1.35}
 #rules li>b{display:grid;place-items:center;height:44px;border-radius:12px;background:var(--sun);font:400 20px "Lilita One",sans-serif}
@@ -212,6 +217,7 @@ header a:focus-visible,#home a:focus-visible{outline-color:#fff}
 <header>
   <h1><a href="#">CapitalisationGuesser</a></h1>
   <a id="back" href="#" hidden aria-label="Changer de défi"><span class="long">Changer de défi</span><span class="short">Défis</span></a>
+  <button id="acc" hidden></button>
   <p id="score">Score : <span id="total">0</span></p>
   <p id="rec"></p>
 </header>
@@ -245,11 +251,13 @@ header a:focus-visible,#home a:focus-visible{outline-color:#fff}
 
     <section class="screen" id="board" hidden>
       <h2 id="btitle"></h2>
+      <div id="guest"><p>Vous jouez en invité : ce score n'est pas enregistré.</p><button id="g-login">Se connecter avec Google</button><small>Votre partie est gardée pendant la connexion. <a href="confidentialite.html">Confidentialité</a></small></div>
       <form id="join">
-        <label for="nick">Votre pseudo, visible par tous</label>
+        <label for="nick">Choisissez votre pseudo : visible par tous, il ne se change plus</label>
         <div><input id="nick" maxlength="16" autocomplete="nickname" required><button id="send">Enregistrer</button></div>
       </form>
       <p id="bmsg" role="status"></p>
+      <button id="retry" hidden>Réessayer</button>
       <div id="tabs"><button id="t-today" aria-pressed="true">Aujourd'hui</button><button id="t-all" aria-pressed="false">Depuis toujours</button></div>
       <ol id="top"></ol>
     </section>
@@ -283,7 +291,7 @@ header a:focus-visible,#home a:focus-visible{outline-color:#fff}
 
 <footer>
   <p><strong>Règle.</strong> Cinq entreprises tirées parmi <span id="count"></span>. Une réponse exacte vaut 200 points, multipliés par 5 sous 7 secondes, puis par 4, 3, 2 et enfin 1 après 28 secondes : 1 000 points au mieux. Le gain suit le rapport entre votre estimation et la vraie valeur : 50 Md$ ou 200 Md$ pour une réponse à 100 Md$, c'est 50 % des points.</p>
-  <p>Chiffre d'affaires = total des ventes sur les 12 derniers mois publiés par chaque entreprise. Pour les banques et assurances, ce sont leurs revenus. Valeurs en dollars relevées le <span id="date"></span> sur <a href="https://companiesmarketcap.com/">companiesmarketcap.com</a>, figées à cette date. Les logos appartiennent à leurs propriétaires.</p>
+  <p>Chiffre d'affaires = total des ventes sur les 12 derniers mois publiés par chaque entreprise. Pour les banques et assurances, ce sont leurs revenus. Valeurs en dollars relevées le <span id="date"></span> sur <a href="https://companiesmarketcap.com/">companiesmarketcap.com</a>, figées à cette date. Les logos appartiennent à leurs propriétaires. <a href="confidentialite.html">Confidentialité</a></p>
 </footer>
 
 <dialog id="rules" aria-labelledby="rules-t">
@@ -296,6 +304,13 @@ header a:focus-visible,#home a:focus-visible{outline-color:#fff}
     <li><b>50 %</b><span><strong>Visez juste.</strong> Deux fois trop haut ou trop bas, c'est la moitié des points. Une réponse exacte et rapide en vaut 1 000.</span></li>
   </ol>
   <form method="dialog"><button autofocus>J'ai compris</button></form>
+</dialog>
+
+<dialog id="account" aria-labelledby="account-t">
+  <h2 id="account-t"></h2>
+  <p id="account-p" role="status"></p>
+  <div><button id="a-login">Se connecter avec Google</button><button id="a-logout">Se déconnecter</button><button id="a-delete" class="alt">Supprimer mon compte et mes scores</button><button id="a-close" class="alt">Fermer</button></div>
+  <p><a href="confidentialite.html">Confidentialité</a></p>
 </dialog>
 
 <script src="data.js"></script>
@@ -475,16 +490,70 @@ function keep(key, v) {
 }
 // « ca- » : classements au chiffre d'affaires, séparés de ceux du temps où l'on devinait la capitalisation.
 const boardOf = ch => `ca-${ch}`;
-async function callScores(body, ch = S.ch) {
-  const r = await fetch(`${SCORES_URL}?challenge=${boardOf(ch)}`, {
+async function ask(path, body) {
+  const r = await fetch(SCORES_URL + path, {
     signal: AbortSignal.timeout(10000),
-    ...(body && {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)})
+    headers: {...(account && {Authorization: `Bearer ${account.token}`}), ...(body && {'Content-Type': 'application/json'})},
+    ...(body && {method: 'POST', body: JSON.stringify(body)})
   });
   const data = await r.json();
-  if (!r.ok) throw new Error(data.error);
+  if (r.status === 401) setAccount(null);
+  if (!r.ok) throw Object.assign(new Error(data.error), {status: r.status});
+  return data;
+}
+async function callScores(body, ch = S.ch) {
+  const data = await ask(`?challenge=${boardOf(ch)}`, body);
   // Un serveur pas à jour ne connaît que l'ancien classement : ne pas y mélanger les autres.
   if (data.challenge !== boardOf(ch)) throw new Error('old');
+  if (account && !data.account) setAccount(null);
   return data;
+}
+const trouble = err => err instanceof TypeError || err.name === 'TimeoutError' || !err.message ? 'Envoi impossible. Vérifiez votre connexion et réessayez.' : err.message + '.';
+
+// Compte : {token, name}, `name` restant vide tant que le pseudo n'est pas choisi. Sans compte, on joue en invité.
+let account = null, signing = null;
+try { account = JSON.parse(localStorage.getItem('grandcap-compte')); } catch {}
+function setAccount(a) {
+  account = a;
+  try { a ? localStorage.setItem('grandcap-compte', JSON.stringify(a)) : localStorage.removeItem('grandcap-compte'); } catch {}
+  $('acc').textContent = a ? a.name || 'Mon compte' : 'Se connecter';
+}
+// Part chez Google en gardant la partie finie ; `verifier` prouve au retour que c'est bien ce navigateur qui est parti.
+async function login() {
+  const verifier = uuid() + uuid();
+  try {
+    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+    sessionStorage.setItem('ca-retour', JSON.stringify({verifier, at: Date.now(), ch: S ? S.ch : '', game: S?.phase === 'end' && !S.sent ? S : null}));
+    location.href = `${SCORES_URL}login?proof=${[...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, '0')).join('')}`;
+  } catch { openAccount('Votre navigateur bloque la connexion : autorisez le stockage pour ce site.'); }
+}
+function takeReturn() {
+  let back = null;
+  try { back = JSON.parse(sessionStorage.getItem('ca-retour')); sessionStorage.removeItem('ca-retour'); } catch {}
+  return back && Date.now() - back.at < 9e5 ? back : null;
+}
+// Échange le code rapporté de Google contre une session.
+async function signIn(code, back) {
+  try {
+    if (code === 'erreur' || !back) throw 0;
+    setAccount(null);
+    setAccount(await ask('session', {code, verifier: back.verifier}));
+    if (!S) openAccount();
+  } catch { openAccount('La connexion n\'a pas abouti. Vous pouvez réessayer ou continuer en invité.'); }
+}
+function openAccount(msg) {
+  $('account-t').textContent = account ? account.name || 'Vous êtes connecté' : 'Se connecter';
+  $('account-p').textContent = msg || (!account ? 'Vous pouvez jouer en invité, mais seuls les joueurs connectés entrent au classement. Google ne nous transmet ni votre nom ni votre e-mail.'
+    : account.name ? 'Vos scores s\'enregistrent à la fin de chaque partie.' : 'Vous choisirez votre pseudo à la fin de votre prochaine partie.');
+  $('a-login').hidden = !!account; $('a-logout').hidden = $('a-delete').hidden = !account;
+  $('a-delete').textContent = 'Supprimer mon compte et mes scores'; $('a-delete').dataset.sure = '';
+  if (!$('account').open) $('account').showModal();
+}
+async function leave(path, done) {
+  $('a-logout').disabled = $('a-delete').disabled = true;
+  try { await ask(path, {}); setAccount(null); openAccount(done); }
+  catch (e) { if (e.status === 401) openAccount(path === 'delete' ? 'Votre session avait expiré : reconnectez-vous pour supprimer le compte.' : done); else $('account-p').textContent = trouble(e); }
+  $('a-logout').disabled = $('a-delete').disabled = false;
 }
 function showRanks() {
   $('t-today').setAttribute('aria-pressed', tab === 'today');
@@ -506,28 +575,50 @@ async function openBoard() {
   const game = boardFor = S.game;
   ranks = null; showRanks();
   $('btitle').textContent = `Classement ${S.ch === 'global' ? 'global' : CHALLENGES[S.ch].name}`;
-  $('join').hidden = true; $('send').disabled = false;
-  $('nick').value = keep('grandcap-pseudo');
+  $('guest').hidden = $('join').hidden = $('retry').hidden = true; $('send').disabled = false;
+  $('nick').value = keep('grandcap-pseudo').slice(0, 16);
   $('bmsg').textContent = 'Chargement du classement…';
-  try { const data = await callScores(); if (boardFor === game && !ranks) { ranks = data; $('join').hidden = !!S?.sent; showRanks(); } }
-  catch (e) { if (boardFor === game && !ranks) $('bmsg').textContent = e.message === 'old' ? 'Le classement de ce défi arrive bientôt.' : 'Classement indisponible pour le moment.'; }
+  await signing;
+  if (S?.game !== game) return;
+  if (account?.name && !S.sent) return saveScore();
+  await loadBoard(game);
 }
-async function sendScore(e) {
+async function loadBoard(game, msg) {
+  try {
+    const data = await callScores();
+    if (S?.game !== game) return;
+    ranks = data; showRanks();
+    if (msg) $('bmsg').textContent = msg;
+    $('guest').hidden = !!account || S.sent; $('join').hidden = !account || !!account.name || S.sent;
+  } catch (e) { if (S?.game === game) $('bmsg').textContent = e.message === 'old' ? 'Le classement de ce défi arrive bientôt.' : 'Classement indisponible pour le moment.'; }
+}
+// Enregistre la partie finie d'un joueur connecté.
+async function saveScore() {
+  const game = S.game;
+  $('retry').hidden = true; $('bmsg').textContent = 'Enregistrement…';
+  try {
+    const data = await callScores({game, challenge: boardOf(S.ch), points: S.log.map(x => x.won)});
+    if (S?.game !== game) return;
+    S.sent = true; ranks = data; $('join').hidden = $('guest').hidden = true; showRanks();
+  } catch (e) {
+    if (S?.game !== game) return;
+    if (e.status === 401) return loadBoard(game, 'Votre session a expiré : reconnectez-vous.');
+    $('bmsg').textContent = trouble(e); $('retry').hidden = e.status === 403;
+  }
+}
+async function pickName(e) {
   e.preventDefault();
   const name = $('nick').value.trim(), game = S.game;
   if (!name || S.sent || $('send').disabled) return;
-  keep('grandcap-pseudo', name);
-  const player = keep('grandcap-joueur') || keep('grandcap-joueur', uuid());
   $('send').disabled = true; $('bmsg').textContent = 'Enregistrement…';
   try {
-    const data = await callScores({game, player, name, challenge: boardOf(S.ch), points: S.log.map(x => x.won)});
-    if (S?.game !== game) return;
-    S.sent = true; ranks = data; $('join').hidden = true; showRanks();
+    setAccount({...account, name: (await ask('name', {name})).name});
+    if (S?.game === game) { $('join').hidden = true; await saveScore(); }
   } catch (err) {
     if (S?.game !== game) return;
-    $('send').disabled = false;
-    $('bmsg').textContent = err instanceof TypeError || err.name === 'TimeoutError' || !err.message ? 'Envoi impossible. Vérifiez votre connexion et réessayez.' : err.message + '.';
-  }
+    if (err.status === 401) { $('join').hidden = true; $('guest').hidden = false; }
+    $('bmsg').textContent = trouble(err);
+  } finally { $('send').disabled = false; }
 }
 
 function sentence() {
@@ -637,7 +728,18 @@ $('ok').onclick = answer;
 $('next').onclick = next;
 $('again').onclick = () => newGame(S.ch);
 $('go').onclick = startRound;
-$('join').onsubmit = sendScore;
+$('join').onsubmit = pickName;
+$('retry').onclick = saveScore;
+$('g-login').onclick = $('a-login').onclick = login;
+$('acc').onclick = () => openAccount();
+$('a-close').onclick = () => $('account').close();
+$('a-logout').onclick = () => leave('logout', 'Vous êtes déconnecté.');
+$('a-delete').onclick = e => {
+  if (e.target.dataset.sure) return leave('delete', 'Votre compte et vos scores sont supprimés.');
+  e.target.dataset.sure = 1; e.target.textContent = 'Confirmer : tout supprimer définitivement';
+};
+setAccount(account);
+
 $('t-today').onclick = () => { tab = 'today'; showRanks(); };
 $('t-all').onclick = () => { tab = 'all'; showRanks(); };
 // Entrée maintenue ne doit pas enchaîner les entreprises.
@@ -660,11 +762,15 @@ $('rules').onsubmit = $('rules').oncancel = e => {
 };
 // Accueil sans adresse, défi avec : #france se partage et le bouton Précédent fonctionne.
 function route() {
+  const code = location.hash.match(/^#connexion=([0-9a-f]{64}|erreur)$/)?.[1], back = takeReturn();
+  if (code) history.replaceState(null, '', location.pathname + location.search + (back?.ch ? '#' + back.ch : ''));
   const id = location.hash.slice(1), ch = Object.hasOwn(CHALLENGES, id) ? id : '';
-  $('home').hidden = !!ch; $('set').hidden = !ch; $('desk').hidden = !ch; $('back').hidden = !ch; $('score').hidden = !ch; $('rec').hidden = !ch;
+  $('home').hidden = !!ch; $('acc').hidden = !!ch || !SCORES_URL; $('set').hidden = !ch; $('desk').hidden = !ch; $('back').hidden = !ch; $('score').hidden = !ch; $('rec').hidden = !ch;
   document.title = ch ? `${CHALLENGES[ch].name} · CapitalisationGuesser` : 'CapitalisationGuesser';
   $('count').textContent = inPlay(ch || 'global').length;
-  if (ch) newGame(ch); else { S = null; showHome(); }
+  if (ch && back?.game && back.ch === ch) S = back.game; else if (ch) newGame(ch); else { S = null; showHome(); }
+  if (code) { boardFor = ''; signing = signIn(code, back); }
+  if (S?.phase === 'end') render();
   showRules(!!ch);
   scrollTo(0, 0);
 }

@@ -23,11 +23,12 @@ Ouvrir `index.html` dans un navigateur. Il n'y a rien à installer ni à compile
 | `index.html` | Le jeu |
 | `liste.html` | La liste des entreprises avec logos, pour relire les notes de difficulté |
 | `companies.csv` | La liste des entreprises, à modifier à la main |
+| `confidentialite.html` | Les données enregistrées et comment les supprimer |
 | `common.js` | Le calcul des indices, partagé par le jeu et la liste |
 | `data.js` | Chiffres d'affaires (12 derniers mois publiés) et rangs, généré |
 | `logos.png` | Planche de logos, générée |
 | `update.ps1` | Régénère `data.js` et `logos.png` (Windows, avec Edge ou Chrome) |
-| `cloudflare/worker.js` | Le serveur du classement |
+| `cloudflare/worker.js` | Le serveur du classement et des comptes |
 
 ## Mettre à jour les données
 
@@ -40,6 +41,16 @@ Pour ajouter une entreprise, ajouter une ligne dans `companies.csv` avec son sym
 ## Classement
 
 Les scores sont enregistrés par un Worker Cloudflare relié à une base D1 sous le nom `DB`. Le code est dans `cloudflare/worker.js` : après une modification, il faut le redéployer sur Cloudflare. L'adresse du Worker est dans `SCORES_URL`, au début du classement dans `index.html`. Laissée vide, elle désactive le classement.
+
+## Connexion
+
+On peut jouer en invité, mais seuls les joueurs connectés avec Google enregistrent leurs scores. Le Worker demande uniquement `openid` : il reçoit un identifiant, sans nom ni e-mail. Les tables `users`, `sessions` et `tickets` se créent toutes seules.
+
+1. Dans la console Google Cloud, créer un identifiant OAuth de type « Application Web », avec l'URI de redirection `https://grandcap-scores.grivousgames.workers.dev/callback`, puis publier l'application.
+2. Dans les réglages du Worker, ajouter la variable `GOOGLE_CLIENT_ID` et le secret `GOOGLE_CLIENT_SECRET`. Ne jamais mettre le secret dans ce dépôt.
+3. Redéployer `cloudflare/worker.js`, puis publier le site.
+
+Pour bloquer un tricheur, dans la console D1 : `UPDATE users SET blocked = 1 WHERE name = '…'`. Ses scores disparaissent du classement.
 
 ## Difficulté
 
